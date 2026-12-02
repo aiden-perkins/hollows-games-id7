@@ -9,3 +9,6 @@ The MGU Store lists 2048, Breakout, Minesweeper, Pac-Man, Pong, Snake, and Tetri
 3. Select the branch containing the games, then choose a game to install.
 
 Each game lives in `apps/<id>/`. At install time the Store supplies the head unit's SDK, and the build downloads a checksum-verified revision of the iDrive 7 App Kit. Publish the source files only. Generated packages contain the head unit's SDK.
+
+## future
+- what about apks? clash of clans, fallout shelter, factorio?
