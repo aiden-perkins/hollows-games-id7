@@ -2,6 +2,7 @@
 /oap-sdk/
 /dist/
 /out/
+/.factorio-work/
 *.mgu
 *.tgz
 __pycache__/

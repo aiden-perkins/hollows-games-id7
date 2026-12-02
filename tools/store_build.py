@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -35,9 +36,16 @@ def fetch_kit(work):
     prefix = checkout.name + '/'
     kit_paths = tuple(prefix + 'kit/' + name + '/' for name in ('tools', 'runtime', 'platform'))
     with tarfile.open(archive, 'r:gz') as bundle:
-        members = (item for item in bundle if item.isfile() and
-                   (item.name.startswith(kit_paths) or item.name == prefix + 'LICENSE'))
-        bundle.extractall(work, members=members, filter='data')
+        for item in bundle:
+            if not item.isfile() or not (item.name.startswith(kit_paths) or item.name == prefix + 'LICENSE'):
+                continue
+            if '..' in Path(item.name).parts:
+                raise ValueError('Invalid App Kit member: ' + item.name)
+            target = work / item.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.extractfile(item) as source, target.open('wb') as output:
+                shutil.copyfileobj(source, output)
+            target.chmod(0o755 if item.mode & 0o111 else 0o644)
     archive.unlink()
     shutil.copyfile(checkout / 'LICENSE', checkout / 'kit' / 'runtime' / 'LICENSE')
     return checkout
@@ -53,6 +61,37 @@ def patch_runtime(runtime):
         path.write_bytes(content.replace(patch['old'], patch['new'], 1).encode('utf-8'))
     for extension in (TOOLS / 'runtime').glob('*.js'):
         shutil.copyfile(extension, runtime / extension.name)
+
+
+def stage_app(source, destination):
+    if source.name != 'factorio':
+        shutil.copytree(source, destination)
+        return
+    # The Kit packs every subdirectory as a data pack. Keep private imports,
+    # test captures and native build inputs out of the distributed app.
+    destination.mkdir(parents=True)
+    for item in [source / 'app.json', source / 'icon.png', *source.glob('*.js')]:
+        shutil.copyfile(item, destination / item.name)
+
+
+def package_factorio(app, stage, output):
+    js = stage / 'javascript'
+    native = js / 'native'
+    native.mkdir()
+    shutil.copyfile(app / 'cache_seed.py', js / 'cache_seed.py')
+    for src, dst in [(app / 'import_game.py', js / 'import_game.py'),
+                     (app / 'native' / 'bridge.py', native / 'bridge.py')]:
+        shutil.copyfile(src, dst)
+        dst.chmod(0o755)
+    # Stream large native members straight into the package. Store builds
+    # have a 200 MiB workspace, including downloads and output.
+    add_runtime = runpy.run_path(str(app / 'runtime' / 'build_runtime.py'))['add_runtime']
+    with tempfile.TemporaryDirectory(dir=output.parent) as work:
+        package = Path(work) / output.name
+        with tarfile.open(package, 'w:gz', compresslevel=6, dereference=True) as archive:
+            archive.add(stage, arcname='package')
+            add_runtime(archive, 'package/javascript/native')
+        package.replace(output)
 
 
 def main():
@@ -75,13 +114,17 @@ def main():
     with tempfile.TemporaryDirectory(prefix='mgu-arcade-') as temporary:
         checkout = fetch_kit(Path(temporary))
         patch_runtime(checkout / 'kit' / 'runtime')
-        shutil.copytree(apps / app, checkout / 'apps' / app)
+        stage_app(apps / app, checkout / 'apps' / app)
         (checkout / 'oap-sdk').mkdir()
         for name in sdk_files:
             shutil.copyfile(sdk / name, checkout / 'oap-sdk' / name)
         subprocess.run([sys.executable, str(checkout / 'kit' / 'tools' / 'build.py'), app], check=True)
         package = app + '@' + spec['version'] + '.tgz'
-        shutil.copyfile(checkout / 'dist' / package, Path(output) / package)
+        destination = Path(output) / package
+        if app == 'factorio':
+            package_factorio(apps / app, checkout / 'dist' / app / 'source', destination)
+        else:
+            shutil.copyfile(checkout / 'dist' / package, destination)
 
 
 if __name__ == '__main__':

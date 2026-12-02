@@ -1,6 +1,6 @@
 # Hollows Games for iDrive 7
 
-The MGU Store lists 2048, Breakout, Minesweeper, Pac-Man, Pong, Snake, and Tetris as individually installable games.
+The MGU Store lists 2048, Breakout, Factorio, Minesweeper, Pac-Man, Pong, Snake, and Tetris as individually installable games. Factorio uses a separate import of Wube’s Linux demo. [Factorio setup](apps/factorio/README.md)
 
 ## Add the games to the MGU Store
 
@@ -11,4 +11,4 @@ The MGU Store lists 2048, Breakout, Minesweeper, Pac-Man, Pong, Snake, and Tetri
 Each game lives in `apps/<id>/`. At install time the Store supplies the head unit's SDK, and the build downloads a checksum-verified revision of the iDrive 7 App Kit. Publish the source files only. Generated packages contain the head unit's SDK.
 
 ## future
-- what about apks? clash of clans, fallout shelter, factorio?
+- what about apks? clash of clans, fallout shelter?

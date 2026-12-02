@@ -1,0 +1,1080 @@
+{
+  "origins": {
+    "ubuntu": "https://snapshot.ubuntu.com/ubuntu/20260101T000000Z/",
+    "kisak": "https://ppa.launchpadcontent.net/kisak/turtle/ubuntu/",
+    "slackware": "https://mirrors.edge.kernel.org/slackware/slackware64-14.2/"
+  },
+  "preload": [
+    "libXau.so.6",
+    "libbsd.so.0",
+    "libXdmcp.so.6",
+    "libxcb.so.1",
+    "libX11.so.6",
+    "libXext.so.6",
+    "libXtst.so.6"
+  ],
+  "packages": [
+    {
+      "package": "base-files",
+      "origin": "ubuntu",
+      "archive": "pool/main/b/base-files/base-files_10.1ubuntu2.12_amd64.deb",
+      "sha256": "b2ab5a54d4d81edce2ff2704650b5144eacb396b1afc2ad59728daba1a2219a8",
+      "source": "pool/main/b/base-files/base-files_10.1ubuntu2.12.dsc",
+      "files": {
+        "licenses/base-files/copyright": "usr/share/doc/base-files/copyright",
+        "licenses/common/Apache-2.0": "usr/share/common-licenses/Apache-2.0",
+        "licenses/common/Artistic": "usr/share/common-licenses/Artistic",
+        "licenses/common/BSD": "usr/share/common-licenses/BSD",
+        "licenses/common/CC0-1.0": "usr/share/common-licenses/CC0-1.0",
+        "licenses/common/GFDL-1.2": "usr/share/common-licenses/GFDL-1.2",
+        "licenses/common/GFDL-1.3": "usr/share/common-licenses/GFDL-1.3",
+        "licenses/common/GPL-1": "usr/share/common-licenses/GPL-1",
+        "licenses/common/GPL-2": "usr/share/common-licenses/GPL-2",
+        "licenses/common/GPL-3": "usr/share/common-licenses/GPL-3",
+        "licenses/common/LGPL-2": "usr/share/common-licenses/LGPL-2",
+        "licenses/common/LGPL-2.1": "usr/share/common-licenses/LGPL-2.1",
+        "licenses/common/LGPL-3": "usr/share/common-licenses/LGPL-3",
+        "licenses/common/MPL-1.1": "usr/share/common-licenses/MPL-1.1",
+        "licenses/common/MPL-2.0": "usr/share/common-licenses/MPL-2.0"
+      },
+      "size": 60356,
+      "notice": "licenses/base-files/copyright"
+    },
+    {
+      "package": "gcc-8-base",
+      "origin": "ubuntu",
+      "archive": "pool/main/g/gcc-8/gcc-8-base_8.4.0-1ubuntu1~18.04_amd64.deb",
+      "sha256": "68ef7e8bb42275140fd9e22193994cb3026557aac020fbb08bd7db1c0f8840d1",
+      "source": "pool/main/g/gcc-8/gcc-8_8.4.0-1ubuntu1~18.04.dsc",
+      "files": {
+        "licenses/gcc-8-base/copyright": "usr/share/doc/gcc-8-base/copyright"
+      },
+      "size": 18736,
+      "notice": "licenses/gcc-8-base/copyright"
+    },
+    {
+      "package": "libapparmor1",
+      "origin": "ubuntu",
+      "archive": "pool/main/a/apparmor/libapparmor1_2.12-4ubuntu5.3_amd64.deb",
+      "sha256": "50b0db3d4b0543c1729857604ab362cfcf9a1a49e6246d235dceb3a6a282ddf1",
+      "source": "pool/main/a/apparmor/apparmor_2.12-4ubuntu5.3.dsc",
+      "files": {
+        "lib/libapparmor.so.1": "lib/x86_64-linux-gnu/libapparmor.so.1.4.2",
+        "licenses/libapparmor1/copyright": "usr/share/doc/libapparmor1/copyright"
+      },
+      "size": 30676,
+      "notice": "licenses/libapparmor1/copyright"
+    },
+    {
+      "package": "libasound2",
+      "origin": "ubuntu",
+      "archive": "pool/main/a/alsa-lib/libasound2_1.1.3-5ubuntu0.6_amd64.deb",
+      "sha256": "9f708b08cd507d61a26e350b4d421681131b0e283f3b65ff41b05e737b21e79a",
+      "source": "pool/main/a/alsa-lib/alsa-lib_1.1.3-5ubuntu0.6.dsc",
+      "files": {
+        "lib/libasound.so.2": "usr/lib/x86_64-linux-gnu/libasound.so.2.0.0",
+        "licenses/libasound2/copyright": "usr/share/doc/libasound2/copyright"
+      },
+      "size": 359884,
+      "notice": "licenses/libasound2/copyright"
+    },
+    {
+      "package": "libasyncns0",
+      "origin": "ubuntu",
+      "archive": "pool/main/liba/libasyncns/libasyncns0_0.8-6_amd64.deb",
+      "sha256": "64195a27fa90f5eef08e40e818f9560ffb18e896b26af38b58b5f5863c9ad80d",
+      "source": "pool/main/liba/libasyncns/libasyncns_0.8-6.dsc",
+      "files": {
+        "lib/libasyncns.so.0": "usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1",
+        "licenses/libasyncns0/copyright": "usr/share/doc/libasyncns0/copyright"
+      },
+      "size": 12062,
+      "notice": "licenses/libasyncns0/copyright"
+    },
+    {
+      "package": "libaudit1",
+      "origin": "ubuntu",
+      "archive": "pool/main/a/audit/libaudit1_2.8.2-1ubuntu1.1_amd64.deb",
+      "sha256": "758bea04e59e04f16faf65723798181a650f2af5b54ea85011c15143b0f5bbc9",
+      "source": "pool/main/a/audit/audit_2.8.2-1ubuntu1.1.dsc",
+      "files": {
+        "lib/libaudit.so.1": "lib/x86_64-linux-gnu/libaudit.so.1.0.0",
+        "licenses/libaudit1/copyright": "usr/share/doc/libaudit1/copyright"
+      },
+      "size": 38672,
+      "notice": "licenses/libaudit1/copyright"
+    },
+    {
+      "package": "libbsd0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libb/libbsd/libbsd0_0.8.7-1ubuntu0.1_amd64.deb",
+      "sha256": "a1e1900a51b56919113ac07ad873c25ad0f57a7042a054e5ed755d5d82871745",
+      "source": "pool/main/libb/libbsd/libbsd_0.8.7-1ubuntu0.1.dsc",
+      "files": {
+        "lib/libbsd.so.0": "lib/x86_64-linux-gnu/libbsd.so.0.8.7",
+        "licenses/libbsd0/copyright": "usr/share/doc/libbsd0/copyright"
+      },
+      "size": 41560,
+      "notice": "licenses/libbsd0/copyright"
+    },
+    {
+      "package": "libbz2-1.0",
+      "origin": "ubuntu",
+      "archive": "pool/main/b/bzip2/libbz2-1.0_1.0.6-8.1ubuntu0.2_amd64.deb",
+      "sha256": "897850ec11aab3280ce2755eb552995a5aa9b16a70453934828c6418591ea87b",
+      "source": "pool/main/b/bzip2/bzip2_1.0.6-8.1ubuntu0.2.dsc",
+      "files": {
+        "lib/libbz2.so.1.0": "lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "licenses/libbz2-1.0/copyright": "usr/share/doc/libbz2-1.0/copyright"
+      },
+      "size": 31168,
+      "notice": "licenses/libbz2-1.0/copyright"
+    },
+    {
+      "package": "libcap-ng0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libc/libcap-ng/libcap-ng0_0.7.7-3.1_amd64.deb",
+      "sha256": "e9f43cdbd1da7cab9bbe1f136ef0779109c62e9fee42e92e573b1e4ba4524c3e",
+      "source": "pool/main/libc/libcap-ng/libcap-ng_0.7.7-3.1.dsc",
+      "files": {
+        "lib/libcap-ng.so.0": "lib/x86_64-linux-gnu/libcap-ng.so.0.0.0",
+        "licenses/libcap-ng0/copyright": "usr/share/doc/libcap-ng0/copyright"
+      },
+      "size": 11084,
+      "notice": "licenses/libcap-ng0/copyright"
+    },
+    {
+      "package": "libdbus-1-3",
+      "origin": "ubuntu",
+      "archive": "pool/main/d/dbus/libdbus-1-3_1.12.2-1ubuntu1.4_amd64.deb",
+      "sha256": "efc1c44df3498c4629db4982d76ddd2a04f1b3b53d8d21d81dfd1f803604dfc4",
+      "source": "pool/main/d/dbus/dbus_1.12.2-1ubuntu1.4.dsc",
+      "files": {
+        "lib/libdbus-1.so.3": "lib/x86_64-linux-gnu/libdbus-1.so.3.19.4",
+        "licenses/libdbus-1-3/copyright": "usr/share/doc/libdbus-1-3/copyright"
+      },
+      "size": 175076,
+      "notice": "licenses/libdbus-1-3/copyright"
+    },
+    {
+      "package": "libdrm-amdgpu1",
+      "origin": "kisak",
+      "archive": "pool/main/libd/libdrm/libdrm-amdgpu1_2.4.110-1~kisak~b_amd64.deb",
+      "sha256": "b4fef925c954fd76e2161c8e43a364e06f80cc947fd77dd0e2612d07fe00bed4",
+      "source": "pool/main/libd/libdrm/libdrm_2.4.110-1~kisak~b.dsc",
+      "files": {
+        "lib/libdrm_amdgpu.so.1": "usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.0.0",
+        "licenses/libdrm-amdgpu1/copyright": "usr/share/doc/libdrm-amdgpu1/copyright"
+      },
+      "size": 29432,
+      "notice": "licenses/libdrm-amdgpu1/copyright"
+    },
+    {
+      "package": "libdrm-nouveau2",
+      "origin": "kisak",
+      "archive": "pool/main/libd/libdrm/libdrm-nouveau2_2.4.110-1~kisak~b_amd64.deb",
+      "sha256": "b47c72bed7e0322332d296c02855e90c0a9bf32f2ca65c2954b257b2eac1239a",
+      "source": "pool/main/libd/libdrm/libdrm_2.4.110-1~kisak~b.dsc",
+      "files": {
+        "lib/libdrm_nouveau.so.2": "usr/lib/x86_64-linux-gnu/libdrm_nouveau.so.2.0.0"
+      },
+      "size": 27660,
+      "notice": "licenses/libdrm-amdgpu1/copyright"
+    },
+    {
+      "package": "libdrm-radeon1",
+      "origin": "kisak",
+      "archive": "pool/main/libd/libdrm/libdrm-radeon1_2.4.110-1~kisak~b_amd64.deb",
+      "sha256": "c91d764d79cb607e86b427955074a30bf8c17a6f114debb0c379256e20bc808a",
+      "source": "pool/main/libd/libdrm/libdrm_2.4.110-1~kisak~b.dsc",
+      "files": {
+        "lib/libdrm_radeon.so.1": "usr/lib/x86_64-linux-gnu/libdrm_radeon.so.1.0.1"
+      },
+      "size": 32620,
+      "notice": "licenses/libdrm-amdgpu1/copyright"
+    },
+    {
+      "package": "libdrm2",
+      "origin": "kisak",
+      "archive": "pool/main/libd/libdrm/libdrm2_2.4.110-1~kisak~b_amd64.deb",
+      "sha256": "709832c9d34dabca207a11710bacdf44a6e8dab7c22820bef5290360120fcceb",
+      "source": "pool/main/libd/libdrm/libdrm_2.4.110-1~kisak~b.dsc",
+      "files": {
+        "lib/libdrm.so.2": "usr/lib/x86_64-linux-gnu/libdrm.so.2.4.0"
+      },
+      "size": 44768,
+      "notice": "licenses/libdrm-amdgpu1/copyright"
+    },
+    {
+      "package": "libedit2",
+      "origin": "ubuntu",
+      "archive": "pool/main/libe/libedit/libedit2_3.1-20170329-1_amd64.deb",
+      "sha256": "414cc28beac456b78140b0a07558034c4a2987212b347401dbb6e1d375f11d32",
+      "source": "pool/main/libe/libedit/libedit_3.1-20170329-1.dsc",
+      "files": {
+        "lib/libedit.so.2": "usr/lib/x86_64-linux-gnu/libedit.so.2.0.56",
+        "licenses/libedit2/copyright": "usr/share/doc/libedit2/copyright"
+      },
+      "size": 76872,
+      "notice": "licenses/libedit2/copyright"
+    },
+    {
+      "package": "libelf1",
+      "origin": "ubuntu",
+      "archive": "pool/main/e/elfutils/libelf1_0.170-0.4ubuntu0.1_amd64.deb",
+      "sha256": "93d6cf79756f6b1d9649b6dd4dace71f09ce8f9d88597fdf740a02d2c0250907",
+      "source": "pool/main/e/elfutils/elfutils_0.170-0.4ubuntu0.1.dsc",
+      "files": {
+        "lib/libelf.so.1": "usr/lib/x86_64-linux-gnu/libelf-0.170.so",
+        "licenses/libelf1/copyright": "usr/share/doc/libelf1/copyright"
+      },
+      "size": 44796,
+      "notice": "licenses/libelf1/copyright"
+    },
+    {
+      "package": "libexpat1",
+      "origin": "ubuntu",
+      "archive": "pool/main/e/expat/libexpat1_2.2.5-3ubuntu0.9_amd64.deb",
+      "sha256": "1d011da2ad0deb03ff8d2b61a76cb86956a8763d6cb947c7e1b1a0b3d0abaabe",
+      "source": "pool/main/e/expat/expat_2.2.5-3ubuntu0.9.dsc",
+      "files": {
+        "lib/libexpat.so.1": "lib/x86_64-linux-gnu/libexpat.so.1.6.7",
+        "licenses/libexpat1/copyright": "usr/share/doc/libexpat1/copyright"
+      },
+      "size": 82796,
+      "notice": "licenses/libexpat1/copyright"
+    },
+    {
+      "package": "libffi6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libf/libffi/libffi6_3.2.1-8_amd64.deb",
+      "sha256": "fa26945b0aadfc72ec623c68be9cc59235a7fe42e2388f7015fd131f4fb06dc9",
+      "source": "pool/main/libf/libffi/libffi_3.2.1-8.dsc",
+      "files": {
+        "lib/libffi.so.6": "usr/lib/x86_64-linux-gnu/libffi.so.6.0.4",
+        "licenses/libffi6/copyright": "usr/share/doc/libffi6/copyright"
+      },
+      "size": 17948,
+      "notice": "licenses/libffi6/copyright"
+    },
+    {
+      "package": "libflac8",
+      "origin": "ubuntu",
+      "archive": "pool/main/f/flac/libflac8_1.3.2-1ubuntu0.1_amd64.deb",
+      "sha256": "d9e5295e24c86aa210448e1eb312d1a5b77f6ec80e367855a9f6637a6c97f775",
+      "source": "pool/main/f/flac/flac_1.3.2-1ubuntu0.1.dsc",
+      "files": {
+        "lib/libFLAC.so.8": "usr/lib/x86_64-linux-gnu/libFLAC.so.8.3.0",
+        "licenses/libflac8/copyright": "usr/share/doc/libflac8/copyright"
+      },
+      "size": 212532,
+      "notice": "licenses/libflac8/copyright"
+    },
+    {
+      "package": "libfontenc1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libf/libfontenc/libfontenc1_1.1.3-1_amd64.deb",
+      "sha256": "cb4585a2d761f27283c43f43a6a3367b1810b15902db0a7de254bd531afb508c",
+      "source": "pool/main/libf/libfontenc/libfontenc_1.1.3-1.dsc",
+      "files": {
+        "lib/libfontenc.so.1": "usr/lib/x86_64-linux-gnu/libfontenc.so.1.0.0",
+        "licenses/libfontenc1/copyright": "usr/share/doc/libfontenc1/copyright"
+      },
+      "size": 13898,
+      "notice": "licenses/libfontenc1/copyright"
+    },
+    {
+      "package": "libfreetype6",
+      "origin": "ubuntu",
+      "archive": "pool/main/f/freetype/libfreetype6_2.8.1-2ubuntu2.2_amd64.deb",
+      "sha256": "81b8338c2242051192741a3e8f09ad03a56cde983bc9edc53303b528b1d1cb89",
+      "source": "pool/main/f/freetype/freetype_2.8.1-2ubuntu2.2.dsc",
+      "files": {
+        "lib/libfreetype.so.6": "usr/lib/x86_64-linux-gnu/libfreetype.so.6.15.0",
+        "licenses/libfreetype6/copyright": "usr/share/doc/libfreetype6/copyright"
+      },
+      "size": 335148,
+      "notice": "licenses/libfreetype6/copyright"
+    },
+    {
+      "package": "libgcc1",
+      "origin": "ubuntu",
+      "archive": "pool/main/g/gcc-8/libgcc1_8.4.0-1ubuntu1~18.04_amd64.deb",
+      "sha256": "116dadf4ceaba7150eb46a6598dd3defa62b1b2a6578fb494f4c932878634994",
+      "source": "pool/main/g/gcc-8/gcc-8_8.4.0-1ubuntu1~18.04.dsc",
+      "files": {
+        "lib/libgcc_s.so.1": "lib/x86_64-linux-gnu/libgcc_s.so.1"
+      },
+      "size": 40648,
+      "notice": "licenses/gcc-8-base/copyright"
+    },
+    {
+      "package": "libgcrypt20",
+      "origin": "ubuntu",
+      "archive": "pool/main/libg/libgcrypt20/libgcrypt20_1.8.1-4ubuntu1.3_amd64.deb",
+      "sha256": "079025d334873844bba2aae474fe78f3eff3e04673302c91e4167916fd03efd2",
+      "source": "pool/main/libg/libgcrypt20/libgcrypt20_1.8.1-4ubuntu1.3.dsc",
+      "files": {
+        "lib/libgcrypt.so.20": "lib/x86_64-linux-gnu/libgcrypt.so.20.2.1",
+        "licenses/libgcrypt20/copyright": "usr/share/doc/libgcrypt20/copyright"
+      },
+      "size": 417656,
+      "notice": "licenses/libgcrypt20/copyright"
+    },
+    {
+      "package": "libgl1",
+      "origin": "kisak",
+      "archive": "pool/main/libg/libglvnd/libgl1_1.3.3-1~kisak2~b_amd64.deb",
+      "sha256": "c341ab1e379f9613790910dd1ae2d60f0756edd2367e17eba3c1001a464d5859",
+      "source": "pool/main/libg/libglvnd/libglvnd_1.3.3-1~kisak2~b.dsc",
+      "files": {
+        "lib/libGL.so.1": "usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "licenses/libgl1/copyright": "usr/share/doc/libgl1/copyright"
+      },
+      "size": 90928,
+      "notice": "licenses/libgl1/copyright"
+    },
+    {
+      "package": "libgl1-mesa-dri",
+      "origin": "kisak",
+      "archive": "pool/main/m/mesa/libgl1-mesa-dri_22.3.7~kisak1~b_amd64.deb",
+      "sha256": "4ff90ee2f1be63bbd4c11d36be5bacb37d8b7eec462702eac49dafac6d3b10af",
+      "source": "pool/main/m/mesa/mesa_22.3.7~kisak1~b.dsc",
+      "files": {
+        "lib/dri/swrast_dri.so": "usr/lib/x86_64-linux-gnu/dri/crocus_dri.so",
+        "licenses/libgl1-mesa-dri/copyright": "usr/share/doc/libgl1-mesa-dri/copyright"
+      },
+      "size": 7250800,
+      "notice": "licenses/libgl1-mesa-dri/copyright"
+    },
+    {
+      "package": "libglapi-mesa",
+      "origin": "kisak",
+      "archive": "pool/main/m/mesa/libglapi-mesa_22.3.7~kisak1~b_amd64.deb",
+      "sha256": "60f10a1cf05272227023fa42778d4a0bc80eb981babaa1e3d62cd3cc745c0ba3",
+      "source": "pool/main/m/mesa/mesa_22.3.7~kisak1~b.dsc",
+      "files": {
+        "lib/libglapi.so.0": "usr/lib/x86_64-linux-gnu/libglapi.so.0.0.0"
+      },
+      "size": 75852,
+      "notice": "licenses/libgl1-mesa-dri/copyright"
+    },
+    {
+      "package": "libglvnd0",
+      "origin": "kisak",
+      "archive": "pool/main/libg/libglvnd/libglvnd0_1.3.3-1~kisak2~b_amd64.deb",
+      "sha256": "82ae4a0323e54468619ce2a1ccfc2cdaa6da19faeb19e24c9a8e882164a10fb2",
+      "source": "pool/main/libg/libglvnd/libglvnd_1.3.3-1~kisak2~b.dsc",
+      "files": {
+        "lib/libGLdispatch.so.0": "usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0"
+      },
+      "size": 49956,
+      "notice": "licenses/libgl1/copyright"
+    },
+    {
+      "package": "libglx-mesa0",
+      "origin": "kisak",
+      "archive": "pool/main/m/mesa/libglx-mesa0_22.3.7~kisak1~b_amd64.deb",
+      "sha256": "806373387fd880e7b63a3535aa4c29b43d414b9903119afea61b58a471d468aa",
+      "source": "pool/main/m/mesa/mesa_22.3.7~kisak1~b.dsc",
+      "files": {
+        "lib/libGLX_mesa.so.0": "usr/lib/x86_64-linux-gnu/libGLX_mesa.so.0.0.0"
+      },
+      "size": 188696,
+      "notice": "licenses/libgl1-mesa-dri/copyright"
+    },
+    {
+      "package": "libglx0",
+      "origin": "kisak",
+      "archive": "pool/main/libg/libglvnd/libglx0_1.3.3-1~kisak2~b_amd64.deb",
+      "sha256": "4e57c2076f909792d5fdb7fbbdbf9c116445b43d4c8c2db1acc8d612d8f67de5",
+      "source": "pool/main/libg/libglvnd/libglvnd_1.3.3-1~kisak2~b.dsc",
+      "files": {
+        "lib/libGLX.so.0": "usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0"
+      },
+      "size": 36368,
+      "notice": "licenses/libgl1/copyright"
+    },
+    {
+      "package": "libgpg-error0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libg/libgpg-error/libgpg-error0_1.27-6_amd64.deb",
+      "sha256": "afcf8629c4de6946d73661126ae4e0a28f9718c8720900201d46fd963e0b5ccf",
+      "source": "pool/main/libg/libgpg-error/libgpg-error_1.27-6.dsc",
+      "files": {
+        "lib/libgpg-error.so.0": "lib/x86_64-linux-gnu/libgpg-error.so.0.22.0",
+        "licenses/libgpg-error0/copyright": "usr/share/doc/libgpg-error0/copyright"
+      },
+      "size": 38004,
+      "notice": "licenses/libgpg-error0/copyright"
+    },
+    {
+      "package": "libllvm15",
+      "origin": "kisak",
+      "archive": "pool/main/l/llvm-toolchain-15/libllvm15_15.0.7-1~kisak1~b_amd64.deb",
+      "sha256": "8f3d6bf5a7d52316d93a2b68210af55d9077b4e60f4ccf5878b5248e68a6b57b",
+      "source": "pool/main/l/llvm-toolchain-15/llvm-toolchain-15_15.0.7-1~kisak1~b.dsc",
+      "files": {
+        "lib/libLLVM-15.so.1": "usr/lib/x86_64-linux-gnu/libLLVM-15.so.1",
+        "licenses/libllvm15/copyright": "usr/share/doc/libllvm15/copyright"
+      },
+      "size": 22957604,
+      "notice": "licenses/libllvm15/copyright"
+    },
+    {
+      "package": "liblz4-1",
+      "origin": "ubuntu",
+      "archive": "pool/main/l/lz4/liblz4-1_0.0~r131-2ubuntu3.1_amd64.deb",
+      "sha256": "deed1dc6d2c5b492b136fe23b0c6563f9fe9a9a016bd0c93abdb253cc97cfe67",
+      "source": "pool/main/l/lz4/lz4_0.0~r131-2ubuntu3.1.dsc",
+      "files": {
+        "lib/liblz4.so.1": "usr/lib/x86_64-linux-gnu/liblz4.so.1.7.1",
+        "licenses/liblz4-1/copyright": "usr/share/doc/liblz4-1/copyright"
+      },
+      "size": 48536,
+      "notice": "licenses/liblz4-1/copyright"
+    },
+    {
+      "package": "liblzma5",
+      "origin": "ubuntu",
+      "archive": "pool/main/x/xz-utils/liblzma5_5.2.2-1.3ubuntu0.1_amd64.deb",
+      "sha256": "10ceffc040ad0e0ab510a868015a2d10b9381618d01f745ccf11f4d40cd36068",
+      "source": "pool/main/x/xz-utils/xz-utils_5.2.2-1.3ubuntu0.1.dsc",
+      "files": {
+        "lib/liblzma.so.5": "lib/x86_64-linux-gnu/liblzma.so.5.2.2",
+        "licenses/liblzma5/copyright": "usr/share/doc/liblzma5/copyright"
+      },
+      "size": 91108,
+      "notice": "licenses/liblzma5/copyright"
+    },
+    {
+      "package": "libogg0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libo/libogg/libogg0_1.3.2-1_amd64.deb",
+      "sha256": "899b3dc2b1e5e39816102bba76ad30ad2ded13c3aeaf34b3a1023a4566979c91",
+      "source": "pool/main/libo/libogg/libogg_1.3.2-1.dsc",
+      "files": {
+        "lib/libogg.so.0": "usr/lib/x86_64-linux-gnu/libogg.so.0.8.2",
+        "licenses/libogg0/copyright": "usr/share/doc/libogg0/copyright"
+      },
+      "size": 17192,
+      "notice": "licenses/libogg0/copyright"
+    },
+    {
+      "package": "libpcre3",
+      "origin": "ubuntu",
+      "archive": "pool/main/p/pcre3/libpcre3_8.39-9ubuntu0.1_amd64.deb",
+      "sha256": "a913c6a5943ad5608e675ccfee38029c123a689a983292d10172d6bda20e474f",
+      "source": "pool/main/p/pcre3/pcre3_8.39-9ubuntu0.1.dsc",
+      "files": {
+        "lib/libpcre.so.3": "lib/x86_64-linux-gnu/libpcre.so.3.13.3",
+        "licenses/libpcre3/copyright": "usr/share/doc/libpcre3/copyright"
+      },
+      "size": 230760,
+      "notice": "licenses/libpcre3/copyright"
+    },
+    {
+      "package": "libpixman-1-0",
+      "origin": "ubuntu",
+      "archive": "pool/main/p/pixman/libpixman-1-0_0.34.0-2ubuntu0.1_amd64.deb",
+      "sha256": "01e0b7429de1c21b066c0f7ff2a151e73790a361b3edb2eb91a568baadc0c420",
+      "source": "pool/main/p/pixman/pixman_0.34.0-2ubuntu0.1.dsc",
+      "files": {
+        "lib/libpixman-1.so.0": "usr/lib/x86_64-linux-gnu/libpixman-1.so.0.34.0",
+        "licenses/libpixman-1-0/copyright": "usr/share/doc/libpixman-1-0/copyright"
+      },
+      "size": 228660,
+      "notice": "licenses/libpixman-1-0/copyright"
+    },
+    {
+      "package": "libpng16-16",
+      "origin": "ubuntu",
+      "archive": "pool/main/libp/libpng1.6/libpng16-16_1.6.34-1ubuntu0.18.04.2_amd64.deb",
+      "sha256": "4d484ba67be62e7bb450ff41c88d06e65d564f9180daccc4a2640760493804bc",
+      "source": "pool/main/libp/libpng1.6/libpng1.6_1.6.34-1ubuntu0.18.04.2.dsc",
+      "files": {
+        "lib/libpng16.so.16": "usr/lib/x86_64-linux-gnu/libpng16.so.16.34.0",
+        "licenses/libpng16-16/copyright": "usr/share/doc/libpng16-16/copyright"
+      },
+      "size": 175920,
+      "notice": "licenses/libpng16-16/copyright"
+    },
+    {
+      "package": "libpulse0",
+      "origin": "ubuntu",
+      "archive": "pool/main/p/pulseaudio/libpulse0_11.1-1ubuntu7.11_amd64.deb",
+      "sha256": "2bd88fe1c5161336f3340a469b40d8cb19859ffaf0c3ec047b99dc0f3c5c0c5d",
+      "source": "pool/main/p/pulseaudio/pulseaudio_11.1-1ubuntu7.11.dsc",
+      "files": {
+        "lib/libpulse-simple.so.0": "usr/lib/x86_64-linux-gnu/libpulse-simple.so.0.1.1",
+        "lib/libpulse.so.0": "usr/lib/x86_64-linux-gnu/libpulse.so.0.20.2",
+        "lib/libpulsecommon-11.1.so": "usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-11.1.so",
+        "licenses/libpulse0/copyright": "usr/share/doc/libpulse0/copyright"
+      },
+      "size": 265680,
+      "notice": "licenses/libpulse0/copyright"
+    },
+    {
+      "package": "libselinux1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libs/libselinux/libselinux1_2.7-2build2_amd64.deb",
+      "sha256": "6b6c70f809e8b13f0b1f27006e125abb3a8c3195f5c888dce0df1a5d3f211c0d",
+      "source": "pool/main/libs/libselinux/libselinux_2.7-2build2.dsc",
+      "files": {
+        "lib/libselinux.so.1": "lib/x86_64-linux-gnu/libselinux.so.1",
+        "licenses/libselinux1/copyright": "usr/share/doc/libselinux1/copyright"
+      },
+      "size": 68184,
+      "notice": "licenses/libselinux1/copyright"
+    },
+    {
+      "package": "libsensors4",
+      "origin": "ubuntu",
+      "archive": "pool/main/l/lm-sensors/libsensors4_3.4.0-4ubuntu0.1_amd64.deb",
+      "sha256": "956fad8fbf098d10cf63800a053e49fbf895e4bf322dbe271574e0f4286eabd3",
+      "source": "pool/main/l/lm-sensors/lm-sensors_3.4.0-4ubuntu0.1.dsc",
+      "files": {
+        "lib/libsensors.so.4": "usr/lib/x86_64-linux-gnu/libsensors.so.4.4.0",
+        "licenses/libsensors4/copyright": "usr/share/doc/libsensors4/copyright"
+      },
+      "size": 28264,
+      "notice": "licenses/libsensors4/copyright"
+    },
+    {
+      "package": "libsndfile1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libs/libsndfile/libsndfile1_1.0.28-4ubuntu0.18.04.2_amd64.deb",
+      "sha256": "5940ed461daf803dacdc62b3449f4c416820460a7d3e07f05e927135302100c7",
+      "source": "pool/main/libs/libsndfile/libsndfile_1.0.28-4ubuntu0.18.04.2.dsc",
+      "files": {
+        "lib/libsndfile.so.1": "usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.28",
+        "licenses/libsndfile1/copyright": "usr/share/doc/libsndfile1/copyright"
+      },
+      "size": 169824,
+      "notice": "licenses/libsndfile1/copyright"
+    },
+    {
+      "package": "libstdc++6",
+      "origin": "ubuntu",
+      "archive": "pool/main/g/gcc-8/libstdc++6_8.4.0-1ubuntu1~18.04_amd64.deb",
+      "sha256": "4dbd1ffa20011329608f584ff329a10507cfa78c3f76fa34e6f479f9680b64f4",
+      "source": "pool/main/g/gcc-8/gcc-8_8.4.0-1ubuntu1~18.04.dsc",
+      "files": {
+        "lib/libstdc++.so.6": "usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.25"
+      },
+      "size": 400412,
+      "notice": "licenses/gcc-8-base/copyright"
+    },
+    {
+      "package": "libsystemd0",
+      "origin": "ubuntu",
+      "archive": "pool/main/s/systemd/libsystemd0_237-3ubuntu10.57_amd64.deb",
+      "sha256": "637d89dd31920db1baf2c4b9a34d7bb3d9829ff01e5d7ad75d302791120a2f45",
+      "source": "pool/main/s/systemd/systemd_237-3ubuntu10.57.dsc",
+      "files": {
+        "lib/libsystemd.so.0": "lib/x86_64-linux-gnu/libsystemd.so.0.21.0",
+        "licenses/libsystemd0/copyright": "usr/share/doc/libsystemd0/copyright"
+      },
+      "size": 204880,
+      "notice": "licenses/libsystemd0/copyright"
+    },
+    {
+      "package": "libtinfo5",
+      "origin": "ubuntu",
+      "archive": "pool/main/n/ncurses/libtinfo5_6.1-1ubuntu1.18.04.1_amd64.deb",
+      "sha256": "f7a59966bba0f997dd1bee0994c43cd563026a81e791cacc6540a2a8c9a49e53",
+      "source": "pool/main/n/ncurses/ncurses_6.1-1ubuntu1.18.04.1.dsc",
+      "files": {
+        "lib/libtinfo.so.5": "lib/x86_64-linux-gnu/libtinfo.so.5.9",
+        "licenses/libtinfo5/copyright": "usr/share/doc/libtinfo5/copyright"
+      },
+      "size": 81392,
+      "notice": "licenses/libtinfo5/copyright"
+    },
+    {
+      "package": "libvorbis0a",
+      "origin": "ubuntu",
+      "archive": "pool/main/libv/libvorbis/libvorbis0a_1.3.5-4.2_amd64.deb",
+      "sha256": "7a51d3836dc3f08346ca8903e78bb5c01b266f77187001b9c1ca30bd03ea597f",
+      "source": "pool/main/libv/libvorbis/libvorbis_1.3.5-4.2.dsc",
+      "files": {
+        "lib/libvorbis.so.0": "usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.8",
+        "licenses/libvorbis0a/copyright": "usr/share/doc/libvorbis0a/copyright"
+      },
+      "size": 86388,
+      "notice": "licenses/libvorbis0a/copyright"
+    },
+    {
+      "package": "libvorbisenc2",
+      "origin": "ubuntu",
+      "archive": "pool/main/libv/libvorbis/libvorbisenc2_1.3.5-4.2_amd64.deb",
+      "sha256": "3f2d85ac14bbdc5af3b3308ac46184e60fca7534060f7400516233a34ad9e313",
+      "source": "pool/main/libv/libvorbis/libvorbis_1.3.5-4.2.dsc",
+      "files": {
+        "lib/libvorbisenc.so.2": "usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.11"
+      },
+      "size": 70728,
+      "notice": "licenses/libvorbis0a/copyright"
+    },
+    {
+      "package": "libwrap0",
+      "origin": "ubuntu",
+      "archive": "pool/main/t/tcp-wrappers/libwrap0_7.6.q-27_amd64.deb",
+      "sha256": "d7d273e017f992ad81f8e8c695ba8bff2de886cc98c63b10a2e44048527fa248",
+      "source": "pool/main/t/tcp-wrappers/tcp-wrappers_7.6.q-27.dsc",
+      "files": {
+        "lib/libwrap.so.0": "lib/x86_64-linux-gnu/libwrap.so.0.7.6",
+        "licenses/libwrap0/copyright": "usr/share/doc/libwrap0/copyright"
+      },
+      "size": 46256,
+      "notice": "licenses/libwrap0/copyright"
+    },
+    {
+      "package": "libx11-6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libx11/libx11-6_1.6.4-3ubuntu0.4_amd64.deb",
+      "sha256": "4095f0a83f7d4ef87d8ddc96de641735c4d6de11495183ab6ec7b9c35671cffe",
+      "source": "pool/main/libx/libx11/libx11_1.6.4-3ubuntu0.4.dsc",
+      "files": {
+        "lib/libX11.so.6": "usr/lib/x86_64-linux-gnu/libX11.so.6.3.0",
+        "licenses/libx11-6/copyright": "usr/share/doc/libx11-6/copyright"
+      },
+      "size": 571684,
+      "notice": "licenses/libx11-6/copyright"
+    },
+    {
+      "package": "libx11-xcb1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libx11/libx11-xcb1_1.6.4-3ubuntu0.4_amd64.deb",
+      "sha256": "a69a4e9396a13346523417d0fbed7cc2e0448ce0eab9a0919097c82f79fe0e44",
+      "source": "pool/main/libx/libx11/libx11_1.6.4-3ubuntu0.4.dsc",
+      "files": {
+        "lib/libX11-xcb.so.1": "usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0"
+      },
+      "size": 9720,
+      "notice": "licenses/libx11-6/copyright"
+    },
+    {
+      "package": "libxau6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxau/libxau6_1.0.8-1ubuntu1_amd64.deb",
+      "sha256": "fa1ae4072a6955195eb78e7ac1f0fd3fb525cfd33b340a99357a21bf6f94eb74",
+      "source": "pool/main/libx/libxau/libxau_1.0.8-1ubuntu1.dsc",
+      "files": {
+        "lib/libXau.so.6": "usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+        "licenses/libxau6/copyright": "usr/share/doc/libxau6/copyright"
+      },
+      "size": 7556,
+      "notice": "licenses/libxau6/copyright"
+    },
+    {
+      "package": "libxcb-dri2-0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-dri2-0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "39d187116d5f9be8a753e0e77f38b95b3087dd67e0b2cd0a77c42688d801e2fb",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-dri2.so.0": "usr/lib/x86_64-linux-gnu/libxcb-dri2.so.0.0.0",
+        "licenses/libxcb-dri2-0/copyright": "usr/share/doc/libxcb-dri2-0/copyright"
+      },
+      "size": 6920,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-dri3-0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-dri3-0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "a3c703c222a420c1e44bf54863d9fc074fccdd32efc4650b7e5097f9a63a2a76",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-dri3.so.0": "usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.0.0"
+      },
+      "size": 6568,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-glx0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-glx0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "5e56c0a385f101a13234ecc0890ec423219b182a6371d941928abee3e418949b",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-glx.so.0": "usr/lib/x86_64-linux-gnu/libxcb-glx.so.0.0.0"
+      },
+      "size": 22104,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-present0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-present0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "86f01e44a3303fcd4590466799f557a05d4cd5ffe3b3174aa83634970720fcdc",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-present.so.0": "usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0"
+      },
+      "size": 5552,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-randr0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-randr0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "592f45e5648f435aff01ad4d95e430d95ce0956fb4b8a6bb6757f7e86159ada0",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-randr.so.0": "usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0"
+      },
+      "size": 16412,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-shm0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-shm0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "cfb25c44be66ce27b9c06fcae70179c0b92607542775a1281e39465efdd0461a",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-shm.so.0": "usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0"
+      },
+      "size": 5600,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-sync1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-sync1_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "7c93ae8642a16e9604def4018b4cfc2e2ce221c21d38e9c4e56b7442a21134d2",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-sync.so.1": "usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0"
+      },
+      "size": 8808,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb-xfixes0",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb-xfixes0_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "d661d9dcd8a804ac7c3c7fb12ace7500fdbe42979dbb2100b392397527d2cc2f",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb-xfixes.so.0": "usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0"
+      },
+      "size": 9352,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcb1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcb/libxcb1_1.13-2~ubuntu18.04_amd64.deb",
+      "sha256": "9a29e9ff0598a2bde15de5f53152247607515183548b342eea7f397a5df4cf38",
+      "source": "pool/main/libx/libxcb/libxcb_1.13-2~ubuntu18.04.dsc",
+      "files": {
+        "lib/libxcb.so.1": "usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0"
+      },
+      "size": 45512,
+      "notice": "licenses/libxcb-dri2-0/copyright"
+    },
+    {
+      "package": "libxcursor1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxcursor/libxcursor1_1.1.15-1_amd64.deb",
+      "sha256": "f1c42fb0f30d1b4d38f5b21a83dc25fd8408a384a47aa9770735f256d065a04d",
+      "source": "pool/main/libx/libxcursor/libxcursor_1.1.15-1.dsc",
+      "files": {
+        "lib/libXcursor.so.1": "usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+        "licenses/libxcursor1/copyright": "usr/share/doc/libxcursor1/copyright"
+      },
+      "size": 19756,
+      "notice": "licenses/libxcursor1/copyright"
+    },
+    {
+      "package": "libxdmcp6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxdmcp/libxdmcp6_1.1.2-3_amd64.deb",
+      "sha256": "8905e3441f5e408208b73817253504498c4488c7803ff4a8fb85e225f0757e55",
+      "source": "pool/main/libx/libxdmcp/libxdmcp_1.1.2-3.dsc",
+      "files": {
+        "lib/libXdmcp.so.6": "usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+        "licenses/libxdmcp6/copyright": "usr/share/doc/libxdmcp6/copyright"
+      },
+      "size": 10728,
+      "notice": "licenses/libxdmcp6/copyright"
+    },
+    {
+      "package": "libxext6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxext/libxext6_1.3.3-1_amd64.deb",
+      "sha256": "05a861283b2aa54ee5f40e6844d0cc73f50c30440a28964da00302b7fbcecc9e",
+      "source": "pool/main/libx/libxext/libxext_1.3.3-1.dsc",
+      "files": {
+        "lib/libXext.so.6": "usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+        "licenses/libxext6/copyright": "usr/share/doc/libxext6/copyright"
+      },
+      "size": 29444,
+      "notice": "licenses/libxext6/copyright"
+    },
+    {
+      "package": "libxfixes3",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxfixes/libxfixes3_5.0.3-1_amd64.deb",
+      "sha256": "901d15813e30f8a14ec4869f9d21cfdd33df5a50886ae5b8384423111b81a88b",
+      "source": "pool/main/libx/libxfixes/libxfixes_5.0.3-1.dsc",
+      "files": {
+        "lib/libXfixes.so.3": "usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+        "licenses/libxfixes3/copyright": "usr/share/doc/libxfixes3/copyright"
+      },
+      "size": 10772,
+      "notice": "licenses/libxfixes3/copyright"
+    },
+    {
+      "package": "libxfont2",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxfont/libxfont2_2.0.3-1_amd64.deb",
+      "sha256": "44656df2a1bc6aae0bec9fac1c8dacd29c9808c9383af59aa93bcc3fe5869a4c",
+      "source": "pool/main/libx/libxfont/libxfont_2.0.3-1.dsc",
+      "files": {
+        "lib/libXfont2.so.2": "usr/lib/x86_64-linux-gnu/libXfont2.so.2.0.0",
+        "licenses/libxfont2/copyright": "usr/share/doc/libxfont2/copyright"
+      },
+      "size": 91692,
+      "notice": "licenses/libxfont2/copyright"
+    },
+    {
+      "package": "libxi6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxi/libxi6_1.7.9-1_amd64.deb",
+      "sha256": "26926e76aa7230d7ee4232e3f70b24fb57294968898b0970dbe66c9ed1a40501",
+      "source": "pool/main/libx/libxi/libxi_1.7.9-1.dsc",
+      "files": {
+        "lib/libXi.so.6": "usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+        "licenses/libxi6/copyright": "usr/share/doc/libxi6/copyright"
+      },
+      "size": 29170,
+      "notice": "licenses/libxi6/copyright"
+    },
+    {
+      "package": "libxinerama1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxinerama/libxinerama1_1.1.3-1_amd64.deb",
+      "sha256": "a2619fb2c8afe71fff0a047ffda776a8fadc5a914334abf00183442a3e46fca8",
+      "source": "pool/main/libx/libxinerama/libxinerama_1.1.3-1.dsc",
+      "files": {
+        "lib/libXinerama.so.1": "usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+        "licenses/libxinerama1/copyright": "usr/share/doc/libxinerama1/copyright"
+      },
+      "size": 7908,
+      "notice": "licenses/libxinerama1/copyright"
+    },
+    {
+      "package": "libxkbfile1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxkbfile/libxkbfile1_1.0.9-2_amd64.deb",
+      "sha256": "abaf3e32336c91349b4fb862723733440e56ac82a86bb056632176e3b708f74d",
+      "source": "pool/main/libx/libxkbfile/libxkbfile_1.0.9-2.dsc",
+      "files": {
+        "lib/libxkbfile.so.1": "usr/lib/x86_64-linux-gnu/libxkbfile.so.1.0.2",
+        "licenses/libxkbfile1/copyright": "usr/share/doc/libxkbfile1/copyright"
+      },
+      "size": 64610,
+      "notice": "licenses/libxkbfile1/copyright"
+    },
+    {
+      "package": "libxml2",
+      "origin": "slackware",
+      "archive": "patches/packages/libxml2-2.11.6-x86_64-1_slack14.2.txz",
+      "sha256": "d9a2ed325cde21804410eddff7d0b92f947fc82a5d61182baedf1876d2f815d5",
+      "source": "patches/source/libxml2/",
+      "files": {
+        "lib/libxml2.so.2": "usr/lib64/libxml2.so.2.11.6"
+      },
+      "size": 1063496,
+      "notice": "licenses/libxml2/copyright"
+    },
+    {
+      "package": "libxml2-source",
+      "origin": "slackware",
+      "archive": "patches/source/libxml2/libxml2-2.11.6.tar.xz",
+      "sha256": "c90eee7506764abbe07bb616b82da452529609815aefef423d66ef080eb0c300",
+      "source": "patches/source/libxml2/libxml2-2.11.6.tar.xz",
+      "files": {
+        "licenses/libxml2/copyright": "libxml2-2.11.6/Copyright"
+      },
+      "size": 2628652,
+      "notice": "licenses/libxml2/copyright"
+    },
+    {
+      "package": "libxrandr2",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxrandr/libxrandr2_1.5.1-1_amd64.deb",
+      "sha256": "5ee2ac50a7e374a8312fb68c64da27dad7eb44ab905551304ab0b92e1ccec23c",
+      "source": "pool/main/libx/libxrandr/libxrandr_1.5.1-1.dsc",
+      "files": {
+        "lib/libXrandr.so.2": "usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+        "licenses/libxrandr2/copyright": "usr/share/doc/libxrandr2/copyright"
+      },
+      "size": 18130,
+      "notice": "licenses/libxrandr2/copyright"
+    },
+    {
+      "package": "libxrender1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxrender/libxrender1_0.9.10-1_amd64.deb",
+      "sha256": "bfda6dc44a39d6500ac2974b3113105477adce457699aadd99f022d5a4858c1c",
+      "source": "pool/main/libx/libxrender/libxrender_0.9.10-1.dsc",
+      "files": {
+        "lib/libXrender.so.1": "usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+        "licenses/libxrender1/copyright": "usr/share/doc/libxrender1/copyright"
+      },
+      "size": 18706,
+      "notice": "licenses/libxrender1/copyright"
+    },
+    {
+      "package": "libxshmfence1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxshmfence/libxshmfence1_1.3-1_amd64.deb",
+      "sha256": "f5fa812a85d8f4aa6b2760ba838ce9608297a2336b53e555efd3837b80d5dc10",
+      "source": "pool/main/libx/libxshmfence/libxshmfence_1.3-1.dsc",
+      "files": {
+        "lib/libxshmfence.so.1": "usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0",
+        "licenses/libxshmfence1/copyright": "usr/share/doc/libxshmfence1/copyright"
+      },
+      "size": 5028,
+      "notice": "licenses/libxshmfence1/copyright"
+    },
+    {
+      "package": "libxss1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxss/libxss1_1.2.2-1_amd64.deb",
+      "sha256": "759a4a9e185c76172efc48184398d377279e870a57e1ae17fe97a21067dda479",
+      "source": "pool/main/libx/libxss/libxss_1.2.2-1.dsc",
+      "files": {
+        "lib/libXss.so.1": "usr/lib/x86_64-linux-gnu/libXss.so.1.0.0",
+        "licenses/libxss1/copyright": "usr/share/doc/libxss1/copyright"
+      },
+      "size": 8582,
+      "notice": "licenses/libxss1/copyright"
+    },
+    {
+      "package": "libxtst6",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxtst/libxtst6_1.2.3-1_amd64.deb",
+      "sha256": "0e74134a90e54827e14324ae8e44abd057f0b0dd3d3bc15ac616a9b0215f3be9",
+      "source": "pool/main/libx/libxtst/libxtst_1.2.3-1.dsc",
+      "files": {
+        "lib/libXtst.so.6": "usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0",
+        "licenses/libxtst6/copyright": "usr/share/doc/libxtst6/copyright"
+      },
+      "size": 12818,
+      "notice": "licenses/libxtst6/copyright"
+    },
+    {
+      "package": "libxxf86vm1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-1_amd64.deb",
+      "sha256": "325cc4a771ebef106340dd2dff3778149067bee20867b686d6fcae850062b802",
+      "source": "pool/main/libx/libxxf86vm/libxxf86vm_1.1.4-1.dsc",
+      "files": {
+        "lib/libXxf86vm.so.1": "usr/lib/x86_64-linux-gnu/libXxf86vm.so.1.0.0",
+        "licenses/libxxf86vm1/copyright": "usr/share/doc/libxxf86vm1/copyright"
+      },
+      "size": 10562,
+      "notice": "licenses/libxxf86vm1/copyright"
+    },
+    {
+      "package": "libzstd1",
+      "origin": "ubuntu",
+      "archive": "pool/main/libz/libzstd/libzstd1_1.3.3+dfsg-2ubuntu1.2_amd64.deb",
+      "sha256": "2809c4cb4df8462e9d0a694be13a7787f91784da88435825556608cd472a713b",
+      "source": "pool/main/libz/libzstd/libzstd_1.3.3+dfsg-2ubuntu1.2.dsc",
+      "files": {
+        "lib/libzstd.so.1": "usr/lib/x86_64-linux-gnu/libzstd.so.1.3.3",
+        "licenses/libzstd1/copyright": "usr/share/doc/libzstd1/copyright"
+      },
+      "size": 188624,
+      "notice": "licenses/libzstd1/copyright"
+    },
+    {
+      "package": "x11-xkb-utils",
+      "origin": "ubuntu",
+      "archive": "pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+3ubuntu0.18.04.1_amd64.deb",
+      "sha256": "f052dd6eef8100fcd48b02e2af6633845ccf77690a95068a70e28da2313f3e91",
+      "source": "pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+3ubuntu0.18.04.1.dsc",
+      "files": {
+        "bin/xkbcomp": "usr/bin/xkbcomp",
+        "licenses/x11-xkb-utils/copyright": "usr/share/doc/x11-xkb-utils/copyright"
+      },
+      "size": 159928,
+      "notice": "licenses/x11-xkb-utils/copyright"
+    },
+    {
+      "package": "xkb-data",
+      "origin": "ubuntu",
+      "archive": "pool/main/x/xkeyboard-config/xkb-data_2.23.1-1ubuntu1.18.04.1_all.deb",
+      "sha256": "762e4f19a2530d33528b08338c646801c77ea58563503ab6cf4b00404a9bc63f",
+      "source": "pool/main/x/xkeyboard-config/xkeyboard-config_2.23.1-1ubuntu1.18.04.1.dsc",
+      "files": {
+        "licenses/xkb-data/copyright": "usr/share/doc/xkb-data/copyright",
+        "share/X11/xkb/compat/accessx": "usr/share/X11/xkb/compat/accessx",
+        "share/X11/xkb/compat/basic": "usr/share/X11/xkb/compat/basic",
+        "share/X11/xkb/compat/caps": "usr/share/X11/xkb/compat/caps",
+        "share/X11/xkb/compat/complete": "usr/share/X11/xkb/compat/complete",
+        "share/X11/xkb/compat/iso9995": "usr/share/X11/xkb/compat/iso9995",
+        "share/X11/xkb/compat/ledcaps": "usr/share/X11/xkb/compat/ledcaps",
+        "share/X11/xkb/compat/lednum": "usr/share/X11/xkb/compat/lednum",
+        "share/X11/xkb/compat/ledscroll": "usr/share/X11/xkb/compat/ledscroll",
+        "share/X11/xkb/compat/level5": "usr/share/X11/xkb/compat/level5",
+        "share/X11/xkb/compat/misc": "usr/share/X11/xkb/compat/misc",
+        "share/X11/xkb/compat/mousekeys": "usr/share/X11/xkb/compat/mousekeys",
+        "share/X11/xkb/compat/xfree86": "usr/share/X11/xkb/compat/xfree86",
+        "share/X11/xkb/geometry/pc": "usr/share/X11/xkb/geometry/pc",
+        "share/X11/xkb/keycodes/aliases": "usr/share/X11/xkb/keycodes/aliases",
+        "share/X11/xkb/keycodes/evdev": "usr/share/X11/xkb/keycodes/evdev",
+        "share/X11/xkb/rules/evdev": "usr/share/X11/xkb/rules/evdev",
+        "share/X11/xkb/symbols/altwin": "usr/share/X11/xkb/symbols/altwin",
+        "share/X11/xkb/symbols/inet": "usr/share/X11/xkb/symbols/inet",
+        "share/X11/xkb/symbols/keypad": "usr/share/X11/xkb/symbols/keypad",
+        "share/X11/xkb/symbols/pc": "usr/share/X11/xkb/symbols/pc",
+        "share/X11/xkb/symbols/srvr_ctrl": "usr/share/X11/xkb/symbols/srvr_ctrl",
+        "share/X11/xkb/symbols/us": "usr/share/X11/xkb/symbols/us",
+        "share/X11/xkb/types/basic": "usr/share/X11/xkb/types/basic",
+        "share/X11/xkb/types/complete": "usr/share/X11/xkb/types/complete",
+        "share/X11/xkb/types/extra": "usr/share/X11/xkb/types/extra",
+        "share/X11/xkb/types/iso9995": "usr/share/X11/xkb/types/iso9995",
+        "share/X11/xkb/types/level5": "usr/share/X11/xkb/types/level5",
+        "share/X11/xkb/types/mousekeys": "usr/share/X11/xkb/types/mousekeys",
+        "share/X11/xkb/types/numpad": "usr/share/X11/xkb/types/numpad",
+        "share/X11/xkb/types/pc": "usr/share/X11/xkb/types/pc"
+      },
+      "size": 325344,
+      "notice": "licenses/xkb-data/copyright"
+    },
+    {
+      "package": "xvfb",
+      "origin": "ubuntu",
+      "archive": "pool/universe/x/xorg-server/xvfb_1.19.6-1ubuntu4.15_amd64.deb",
+      "sha256": "eccf4fc5c7492780ec829639932fcfd8ccc5ddd838312c4e50412cd082d2414e",
+      "source": "pool/main/x/xorg-server/xorg-server_1.19.6-1ubuntu4.15.dsc",
+      "files": {
+        "bin/Xvfb": "usr/bin/Xvfb",
+        "licenses/xvfb/copyright": "usr/share/doc/xvfb/copyright"
+      },
+      "size": 784996,
+      "notice": "licenses/xvfb/copyright"
+    },
+    {
+      "package": "zlib1g",
+      "origin": "ubuntu",
+      "archive": "pool/main/z/zlib/zlib1g_1.2.11.dfsg-0ubuntu2.2_amd64.deb",
+      "sha256": "515c904330188cc53238ae38bf16fbaa774ac9d168d8e400003416eb05bc6a86",
+      "source": "pool/main/z/zlib/zlib_1.2.11.dfsg-0ubuntu2.2.dsc",
+      "files": {
+        "lib/libz.so.1": "lib/x86_64-linux-gnu/libz.so.1.2.11",
+        "licenses/zlib1g/copyright": "usr/share/doc/zlib1g/copyright"
+      },
+      "size": 56852,
+      "notice": "licenses/zlib1g/copyright"
+    }
+  ]
+}

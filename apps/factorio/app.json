@@ -1,0 +1,28 @@
+{
+  "id": "factorio",
+  "title": "Factorio",
+  "description": "Launch Wube’s Factorio 1.1.110 Linux demo from a local USB import and play the tutorial with the iDrive controller while parked.",
+  "version": "0.1.0",
+  "vendor": "custom",
+  "loggingId": "OA9F",
+  "maxDiskUsage": 1975000000,
+  "memoryKB": 2097152,
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {"statusCarSpeed2": "rs"}
+  },
+  "screens": [
+    {
+      "name": "MAIN", "kind": "menu", "title": "Factorio",
+      "items": [
+        ["button", "BTN_PLAY", "Play Factorio"],
+        ["button", "BTN_QUIT", "End game"],
+        ["button", "BTN_IMPORT", "Import demo from USB"],
+        ["text3", "MENU_INFO", ""]
+      ]
+    },
+    {
+      "name": "GAME", "kind": "canvas", "title": "Factorio", "parent": "MAIN", "chrome": false,
+      "graphic": "GAME_GFX", "buttons": [["BTN_BACK", "Return to iDrive"]]
+    }
+  ]
+}
