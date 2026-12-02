@@ -1,0 +1,11 @@
+/bmw-extracted/
+/oap-sdk/
+/dist/
+/out/
+*.mgu
+*.tgz
+__pycache__/
+node_modules/
+id_rsa
+*.key
+*.pem

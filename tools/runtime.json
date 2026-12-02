@@ -1,0 +1,62 @@
+[
+    {
+        "new":  "const { Display } = require(\u0027./display\u0027);\nconst { numberLabel } = require(\u0027./setting_units\u0027);",
+        "old":  "const { Display } = require(\u0027./display\u0027);",
+        "file":  "mgu.js"
+    },
+    {
+        "new":  "        if (s.type === 'number' && s.displayUnit) return numberLabel(s, v, (k) => this.get(k));\n        if (s.type === 'number') return ",
+        "old":  "        if (s.type === 'number') return ",
+        "file":  "mgu.js"
+    },
+    {
+        "new":  "        const options = values(s);\n        if (options) {\n            const select = () => ui.selected(comp, Math.max(0, options.indexOf(settings.get(s.key))));\n            if (s.type !== 'number' || !s.displayUnit) return select();\n            const rows = options.map((v, i) => ui.text(comp, numberLabel(s, v, (k) => settings.get(k)), i, 'ItemText'));\n            return Promise.all(rows).then(select);\n        }",
+        "old":  "        if (values(s)) return ui.selected(comp, Math.max(0, values(s).indexOf(settings.get(s.key))));",
+        "file":  "mgu.js"
+    },
+    {
+        "new":  "            const preferencesOnly = SPEC.config && SPEC.config.settingsPreferencesOnly;\n            const sh = listSheet(settings, null, preferencesOnly ? {} : { version: SPEC.version",
+        "old":  "            const sh = listSheet(settings, null, { version: SPEC.version",
+        "file":  "mgu.js"
+    },
+    {
+        "new":  "/** Read a field through the native-call queue. */\nfunction get(p, field, timeoutMs) {\n    return nativeTick(() => p.getValue(field, timeoutMs || 3000));\n}\n\nmodule.exports = { watch, get,",
+        "old":  "module.exports = { watch,",
+        "file":  "signals.js"
+    },
+    {
+        "new": "if (this.onCcu && (this.grabbing || !this.own())) this.onCcu(v); else this._ccu(v);",
+        "old": "if (this.onCcu && !this.own()) this.onCcu(v); else this._ccu(v);",
+        "file": "display.js"
+    },
+    {
+        "new": "const { drawCredit } = require('./credits');\nconst { swipeTouch, cancelSwipe } = require('./swipe');",
+        "old": "const { drawCredit } = require('./credits');",
+        "file": "display.js"
+    },
+    {
+        "new": "        if (!this.sheet) { this.pageSliders = r.sliders || []; this.pageTargets = r.targets || [];",
+        "old": "        if (!this.sheet) { this.pageTargets = r.targets || [];",
+        "file": "display.js"
+    },
+    {
+        "new": "    _touch(phase, x, y) {\n        if (swipeTouch(this, phase, x, y, HMI.left)) return;",
+        "old": "    _touch(phase, x, y) {",
+        "file": "display.js"
+    },
+    {
+        "new": "    _lost() {\n        cancelSwipe(this);",
+        "old": "    _lost() {",
+        "file": "display.js"
+    },
+    {
+        "new": "        const on = this._shown();\n        if (!on) cancelSwipe(this);",
+        "old": "        const on = this._shown();",
+        "file": "display.js"
+    },
+    {
+        "new": "        if (!this.canSheet()) return false;\n        cancelSwipe(this);",
+        "old": "        if (!this.canSheet()) return false;",
+        "file": "display.js"
+    }
+]
