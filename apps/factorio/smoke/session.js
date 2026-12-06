@@ -42,6 +42,8 @@ const delay = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let hu, peer, latest, presented, pointer, grabbed = false, showing = false, frames = 0;
 const placement = new Map();
 let presentedFrame;
+const layerProtocol = { ready: 0x4d520101, grab: 0x4d520002, ccu: 0x4d520103 };
+let layer = false;
 let seq = 0, knob = 1000, deflection = 0, pushed = 0;
 const dirs = { north: 1, east: 4, south: 7, west: 10, neutral: 0 };
 const enabled = {};
@@ -65,16 +67,20 @@ function ccu(silent) {
     b.writeUInt16BE(knob, 1);
     b[3] = pushed;
     b[4] = deflection;
-    send(105, b);
-    if (!silent) console.log('CCU 105', b.toString('hex'));
+    const type = layer ? layerProtocol.ccu : 105;
+    send(type, b);
+    if (!silent) console.log('CCU', type, b.toString('hex'));
 }
 function onMessage(type, p) {
     if (type === 1 || type === 2 || type === 3) placement.set(type, p);
     if (type === 1) {
-        if (p.toString('ascii').replace(/\0+$/, '') !== 'factorio') throw new Error('Expected upstream HELLO for factorio');
-        send(101, words(1, 1920, 720)); // upstream renderer dialect
+        const hello = p.toString('ascii').replace(/\0+$/, '').split('\0');
+        if (hello[0] !== 'factorio' || (hello.length > 1 && hello[1] !== 'proto=mgu-render/1')) throw new Error('Unexpected Factorio HELLO');
+        layer = hello.length > 1;
+        if (layer) send(layerProtocol.ready, words(1, 0, 3)); // touch and controller on the launcher
+        send(101, words(1, 1920, 720, layer ? 1 : 0));
     }
-    if (type === 3 || type === 10) {
+    if (type === 3 || type === (layer ? layerProtocol.grab : 10)) {
         const on = Boolean(p.readUInt32LE(0));
         const held = showing && grabbed;
         if (type === 3) showing = on;
@@ -85,7 +91,7 @@ function onMessage(type, p) {
             if (showing && grabbed) { pushed = deflection = 0; ccu(false); }
         }
     }
-    if (type === 9) {
+    if (type === 9 && !layer) { // IMAGE in game, touch-region claim on the launcher
         const w = p.readUInt32LE(4), h = p.readUInt32LE(8);
         if (!w || !h || p.length !== 12 + w * h * 4) throw new Error('Bad IMAGE');
         latest = { id: p.readUInt32LE(0), w, h, rgba: p.slice(12), packet: p };
@@ -107,12 +113,21 @@ function onMessage(type, p) {
             }
         }
         frames++;
-        setTimeout(() => send(102, words(frames, Date.now())), 16);
+        const connection = peer;
+        setTimeout(() => { if (peer === connection) send(102, words(frames, Date.now())); }, 16);
     }
 }
 const server = net.createServer((socket) => {
     peer = socket;
+    layer = showing = grabbed = false;
+    latest = presented = presentedFrame = pointer = null;
+    placement.clear();
     let header = null;
+    // Switching between the launcher and game closes the previous protocol's socket.
+    socket.on('error', (error) => {
+        if (error.code !== 'EPIPE' && error.code !== 'ECONNRESET') throw error;
+        socket.destroy();
+    });
     socket.on('readable', () => {
         for (;;) {
             header = header || socket.read(8);
@@ -121,11 +136,16 @@ const server = net.createServer((socket) => {
             if (size > 16 * 1024 * 1024) throw new Error('Oversize renderd message');
             const payload = size ? socket.read(size) : Buffer.alloc(0);
             if (!payload) return;
-            onMessage(header.readUInt32LE(0), payload);
+            if (peer === socket) onMessage(header.readUInt32LE(0), payload);
             header = null;
         }
     });
-    socket.on('close', () => { showing = grabbed = false; latest = presented = pointer = null; });
+    socket.on('close', () => {
+        if (peer !== socket) return;
+        peer = null;
+        showing = grabbed = false;
+        latest = presented = presentedFrame = pointer = null;
+    });
 });
 
 function action(name) {
@@ -162,7 +182,6 @@ async function command(line) {
     switch (op) {
     case '': return;
     case 'play': return action('BTN_PLAY');
-    case 'import': return action('BTN_IMPORT');
     case 'end': return action('BTN_QUIT');
     case 'back': return hu.ui.close(hu.stack[hu.stack.length - 1]);
     case 'home': return hu.ui.home();
@@ -210,7 +229,8 @@ async function command(line) {
         return;
     }
     case 'status':
-        console.log(JSON.stringify({ stack: hu.stack, showing, grabbed, focus, frames, pointer, enabled }));
+        console.log(JSON.stringify({ stack: hu.stack, owner: showing && grabbed ? 'Factorio' : 'HMI',
+            showing, grabbed, focus, frames, pointer, enabled }));
         return;
     case 'exit': return stop();
     default: throw new Error('Unknown command: ' + op);
@@ -239,5 +259,5 @@ server.listen(process.env.MGU_RENDERD_SOCKET, () => {
     input.on('line', (line) => { queue = queue.then(() => { if (!stopped) return command(line); })
         .catch((e) => { console.error('Command failed:', e.message); process.exitCode = 1; }); });
     input.on('close', () => { queue.then(stop); });
-    console.log('Commands: play | import | end | back | home | open | focus on/off | speed km/h | turn left/right | tilt north/east/south/west/neutral | hold direction ms | press [long] | point x y | ccu knob push tilt | wait ms | snap FILE.png | wire FILE.bin | status | exit');
+    console.log('Commands: play | end | back | home | open | focus on/off | speed km/h | turn left/right | tilt north/east/south/west/neutral | hold direction ms | press [long] | point x y | ccu knob push tilt | wait ms | snap FILE.png | wire FILE.bin | status | exit');
 });

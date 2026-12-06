@@ -2,7 +2,27 @@
 
 Wube’s Linux x64 **graphical demo 1.1.110, build 62357** ran locally from a Store-built package. The controller fixture opened the original *Crash* tutorial, moved the character, released the key, handed input back, and loaded a manual save after restarting the client. The fixture substituted for the BMW HMI, physical controller and live render service. **On-car operation is unverified. On-car performance is unmeasured.** [Build, import and parked trial](README.md) · [Interactive smoke commands](smoke/README.md)
 
-## What ran
+## Launcher 0.3.0 with direct download
+
+A first visible opening automatically contacted Wube from the Store-linked launcher. Node 8.16.2 used the app’s uplink DNS and the MGU Python CA bundle. The isolated development host supplied a routable network, DNS, CPU and kernel. After an injected interruption just past 4 MiB, the CDN accepted HTTP Range starting at byte 4,324,753. The importer streamed the entire 1,412,525,880-byte demo through XZ and SHA-256, then activated it in app storage. Separate tests cancelled a live transfer, retried from the menu, rejected corrupt or truncated archives, and refused a simultaneous import. [Official checksum](../../out/factorio-evidence/wube-official.sha256) · [Transfer trace](../../out/factorio-evidence/wube-online.log) · [Cancel and retry](../../out/factorio-evidence/wube-worker-cancel.log) · [Importer checks](../../out/factorio-evidence/wube-import-checks.txt)
+
+The existing Store catalog reader found version 0.3.0 for ID7. The Store linker retained the runtime internet permission. The archive contains the launcher and graphics helpers, with Wube’s executable, artwork and generated atlas supplied by the separate first-run download and launch. [Catalog result](../../out/factorio-evidence/wube-catalog.txt) · [Package and installed permissions](../../out/factorio-evidence/wube-package.txt) · [Catalog-selected rebuild](../../out/factorio-evidence/wube-source-build.txt)
+
+The final package was 53,890,807 bytes. A build using only the Store-selected source paths reproduced every one of its 274 regular files and their modes. The X server, keymap compiler and Python helpers had mode 0755 in the archive and 0644 after Store linking. The system loader and MGU Python started the linked helpers. The first-run downloader used its own Node process, which exited before Play. Wube's original imported executable had SHA-256 `904a6e7dfb2ff6c1d5d5b86fdc75153708b031c6ac56efe859a838724d8752a4`. [Package checks](../../out/factorio-evidence/wube-package.txt)
+
+Starting with an empty data directory except for the uplink lease, the downloaded client built its compressed atlas (47,975,227 bytes) and crop cache (1,443,917 bytes). It initialized in 59.032 seconds on the development machine. Private Xvfb, SDL X11, XTEST, Mesa 22.3.7 llvmpipe with LLVM 15.0.7 and an OpenGL 4.5 core context ran under glibc 2.27. A temporary HMI and renderer peer supplied focus, simulated CCU packets and the display socket. The test had no host desktop session, GPU, USB or physical input device. [Cold client log](../../out/factorio-evidence/wube-first-client.log) · [Client libraries](../../out/factorio-evidence/wube-client-maps.txt) · [Bridge libraries](../../out/factorio-evidence/wube-bridge-maps.txt)
+
+In the *Crash* tutorial, east tilt produced CCU 105 payload `8d03e70004000000`. XTEST pressed D (keycode 40). The neutral packet `8e03e70000000000` released D and XQueryKeymap confirmed zero. The movement objective disappeared. The terrain in the last capture shifted 617 pixels horizontally relative to the standing frame. Interrupting a second held tilt with focus loss also produced a key release. BACK suspended the game, End closed it, and leaving the launcher returned ownership to the simulated HMI. [Before tilt](../../out/factorio-evidence/wube-release-standing.png) · [After release](../../out/factorio-evidence/wube-release-stopped.png) · [Frame comparison](../../out/factorio-evidence/wube-displacement.txt) · [Input and handback](../../out/factorio-evidence/wube-online.log)
+
+A fresh launcher on a container network set to `none` made zero download requests. Wube loaded the locally generated atlases at 3.950 seconds and initialized at 17.883 seconds. After the menu appeared, the test killed only the Wube process while D was held. The bridge released D, reported exit status −9 and the launcher offered Play again. Both fixtures exited cleanly. [Offline menu](../../out/factorio-evidence/wube-offline-menu.png) · [Offline client](../../out/factorio-evidence/wube-offline-client.log) · [Unexpected exit](../../out/factorio-evidence/wube-offline.log) · [Network and memory isolation](../../out/factorio-evidence/wube-sandboxes.txt)
+
+The shared 1,000 MiB test group peaked at 996,630,528 bytes (950.5 MiB) during the cold run, with zero swap and zero OOM kills. An earlier attempt with Wube’s default very-low preset and networking in the long-lived launcher exceeded the same limit. The shipped configuration uses smaller atlases and an allocator scoped to the game. A 4 KiB-block estimate during the tutorial left 40,750,016 bytes in the declared 1,975,000,000-byte quota before manual saves. Available storage and memory alongside other BMW apps still require a parked trial. [Cold memory counters](../../out/factorio-evidence/wube-online-memory.txt) · [Offline counters](../../out/factorio-evidence/wube-offline-memory.txt) · [Storage](../../out/factorio-evidence/wube-storage.txt)
+
+## Earlier 0.1.0 validation
+
+The remaining measurements are from launcher 0.1.0, which used a separate archive and desktop-prepared sprite cache.
+
+### What ran
 
 - The normal `MGU_OUT` build used the SDK already present in the workspace and App Kit revision `9b5e9cf8a49399939d51d3458fb29b6a3cec8346` with this repository’s runtime patches. The Store’s actual source reader found ID7 app `factorio` version `0.1.0`. Its loose-package reader accepted the archive. The Store linker’s `preparePackage` produced the flat installation used for the graphical run. The games checkout was based on `3b16158`, with the changes in this workspace. The read-only Store checkout was `92de68e`.
 - The graphical run used Node **8.16.2**, the pinned Kit's head-unit stub, and the installed JavaScript. The fixture sent CCU replies over a renderd Unix socket and read IMAGE and FRAME requests from the production RenderClient. The graphics helper and Wube client ran as UID 1000 under **glibc 2.27** with the Store’s **MGU Python 3.12.15**, a shell, private IPC and network namespaces, and a private temporary directory. The namespace had no host X11 or Wayland socket, GPU device, input device or audio device. The host supplied the Linux kernel and CPU.
@@ -10,7 +30,7 @@ Wube’s Linux x64 **graphical demo 1.1.110, build 62357** ran locally from a St
 - Under a second, isolated Weston 10 kiosk shell, the unmodified client explicitly requested an xdg-shell toplevel. A seatless Weston headless probe failed in SDL mouse initialization. The launcher uses Xvfb and the existing renderd connection. The car’s Winston IVI compositor, HMI focus events, overlay placement and physical inputgate still require the head unit. [Window and ABI evidence](COMPATIBILITY.md)
 - The official archive SHA-256 was `bddb91dcba9f300c25d590f861772eaf41f0b6ce8ae6b754de00d0e5f3eb5a35`. The packaged **Import demo from USB** button verified and extracted the archive and its separate graphics cache from a read-only mount under `/media/`. Play launched with that mount removed. A corrupt game archive failed the checksum check. A cache-only reimport also succeeded. [USB import trace](../../out/factorio-evidence/usb-import.log) · [Wube’s archive](https://www.factorio.com/download/archive/1.1.110) · [Wube’s checksums](https://www.factorio.com/download/sha256sums/)
 
-## Store and memory limits
+### Store and memory limits
 
 The final Store package was 53,799,434 bytes, SHA-256 `a9359f76d788202acd89a6112338a89ca5060a0922b46764cec97becb6bd0a86`. Its 268 regular files totalled 167,529,638 bytes. A second build from the Store-selected source files and an empty download cache reproduced every file and mode. The archive stores `Xvfb`, `xkbcomp`, `native/bridge.py` and `import_game.py` with mode 0755. The real Store linker installed them with mode 0644. The launcher uses Python and the system ELF loader to execute them. [Package contents and permissions](../../out/factorio-evidence/package.txt)
 
@@ -20,7 +40,7 @@ The final test placed Node, the HMI fixture, Python, Xvfb and Factorio in a sing
 
 With 4 KiB filesystem allocation, the installed launcher was estimated at 168,456,192 bytes and the running game’s data tree at 1,802,424,320 bytes, including saves, cache and temporary files. That leaves about 4.1 MB of the declared 1,975,000,000-byte quota. The declaration fits the older unit’s recorded provision and installed app set. The remaining allowance for the current vehicle depends on its installed apps. Larger maps and additional saves need more space.
 
-## Input, movement and return
+### Input, movement and return
 
 | Action | Observation |
 | --- | --- |
@@ -34,6 +54,6 @@ With 4 KiB filesystem allocation, the installed launcher was estimated at 168,45
 
 The local evidence folder holds the captures and input trace from this run. [Before movement](../../out/factorio-evidence/final-standing.png) · [After movement](../../out/factorio-evidence/final-moved.png) · [After release](../../out/factorio-evidence/final-released.png) · [Restored save](../../out/factorio-evidence/final-restored.png) · [Relaunch log](../../out/factorio-evidence/final-relaunch-client.log) · [Controller trace](../../out/factorio-evidence/final-session.log)
 
-## Native renderer replay
+### Native renderer replay
 
 The fixture saved the actual HELLO, PLACE, SHOW, IMAGE and FRAME packets for the tutorial’s movement objective. The pinned `mgu-renderd` executable (`a8d9708cc910b66c2b2c030eb05a8ba9e7d14f23b34a98724564912938dd251e`) replayed the stream twice through the workstation’s surfaceless EGL, once with Mesa llvmpipe and once with the NVIDIA driver. On both runs all 921,600 RGB pixels matched the game image inside the 1920 × 720 output at (320, 0). This exercised the renderer’s upstream protocol and texture composition. The first parked trial still has to establish live IVI placement on Winston, physical controller input and BMW focus handback. [Renderer output](../../out/factorio-evidence/renderd-tutorial.png) · [Captured packets](../../out/factorio-evidence/tutorial-renderd.bin) · [Software replay](../../out/factorio-evidence/replay-software.log)

@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const mgu = require('./kit/mgu');
 const Parked = require('./kit/parked');
+const { createMenu } = require('./kit/game_menu');
 const { Game } = require('./game');
 const { Storage } = require('./storage');
 const { Controls } = require('./controls');
@@ -21,17 +22,25 @@ mgu.run({
         let saveError = false, notice = storage.notice, loop = null, lastRevision = game ? game.revision : -1;
         const labels = {};
         const driving = () => settings.get('parkedOnly') !== false && parked.moving();
-        const shown = () => ui.isVisible('GAME') && (!ui.hasFocus || ui.hasFocus('GAME')) && (!ctx.display || !ctx.display.blocked);
+        const shown = () => ctx.display.screen.name === 'GAME' && ui.isVisible('GAME') &&
+            (!ui.hasFocus || ui.hasFocus('GAME')) && !ctx.display.blocked;
         const changed = () => { if (loop) loop.kick(); };
         const label = (name, value) => {
             if (labels[name] !== value) { labels[name] = value; ui.text(name, value); }
         };
 
+        const launcher = createMenu(ctx, {
+            BTN_PLAY: () => game && !game.over ? resume() : newGame(),
+            BTN_NEW: newRequest,
+            BTN_NEW_CONFIRM: newGame,
+        });
+
         function menu() {
-            label('BTN_PLAY', game && !game.over ? 'Continue' : game ? 'Play again' : 'Play');
+            const playLabel = game && !game.over ? 'Continue' : game ? 'Play again' : 'Play';
             const progress = game ? (game.over ? 'Game over' : 'Saved game') + ': ' + game.score + ' points, ' + game.lines + ' lines, level ' + game.level() + '.' : 'Clear rows. Keep the stack below the top.';
-            label('MENU_INFO', (driving() ? 'Parked only - choose Play or Continue when parked. ' : '') + progress +
-                ' Best: ' + best + '.' + (saveError ? ' Save failed; choose Continue to retry.' : '') + (notice ? ' ' + notice : ''));
+            const info = (driving() ? 'Parked only - choose Play or Continue when parked. ' : '') + progress +
+                ' Best: ' + best + '.' + (saveError ? ' Save failed; choose Continue to retry.' : '') + (notice ? ' ' + notice : '');
+            launcher.update(info, { BTN_PLAY: playLabel }, { BTN_PLAY: !driving(), BTN_NEW: !driving() });
             label('BTN_PAUSE', going ? 'Pause / menu' : game && !game.over ? 'Resume' : 'Menu');
         }
 
@@ -77,13 +86,13 @@ mgu.run({
             notice = '';
             if (saveError) save();
             requested = true;
-            if (!ui.isVisible('GAME')) ui.open('GAME').then(sync);
+            if (!shown()) ui.open('GAME').then(sync);
             sync(); changed();
         }
 
         function newGame() {
             if (stopped) return;
-            if (driving()) { menu(); ui.open('MAIN'); return; }
+            if (driving()) { menu(); launcher.home(); return; }
             pause();
             game = new Game(Number(settings.get('startLevel')), crypto.randomBytes(4).readUInt32LE(0));
             notice = ''; best = Math.max(best, game.score);
@@ -92,15 +101,15 @@ mgu.run({
 
         function newRequest() {
             pause();
-            if (driving()) { ui.open('MAIN'); return; }
-            if (game && !game.over) ui.open('NEW_GAME');
+            if (driving()) { launcher.home(); return; }
+            if (game && !game.over) launcher.confirmNew();
             else newGame();
         }
 
         function action(name) {
             sync();
             if (stopped) return;
-            if (name === 'menu') { pause(); ui.open('MAIN'); return; }
+            if (name === 'menu') { pause(); launcher.home(); return; }
             if (name === 'resume') { resume(); return; }
             if (name === 'new') { newRequest(); return; }
             if (!going || !game || game.over) return;
@@ -116,12 +125,6 @@ mgu.run({
             changed();
         }
 
-        ui.onClick('BTN_PLAY', () => game && !game.over ? resume() : newGame());
-        ui.onClick('BTN_NEW', newRequest);
-        ui.onClick('BTN_NEW_CONFIRM', newGame);
-        ui.onClick('BTN_NEW_CANCEL', () => ui.open('MAIN'));
-        ui.onClick('BTN_HELP', () => { pause(); return ui.open('HELP'); });
-        ui.onClick('BTN_HELP_BACK', () => ui.open('MAIN'));
         const buttons = {
             BTN_LEFT: 'left', BTN_RIGHT: 'right', BTN_ROTATE: 'rotate', BTN_CCW: 'ccw',
             BTN_DOWN: 'down', BTN_DROP: 'drop', BTN_HOLD: 'hold', BTN_PAUSE: 'menu',
@@ -134,7 +137,7 @@ mgu.run({
             // Native bar controls remain available on renderers without page touch routing.
             if (ctx.hideButton) ctx.hideButton(id);
         });
-        if (ctx.onTab) ctx.onTab(() => action('menu'));
+        if (ctx.onTab) ctx.onTab(() => { if (shown()) action('menu'); });
 
         if (ctx.controller && ctx.controller.onInput) ctx.controller.onInput((packet) => {
             gateAt = now(); sync(); controls.raw(packet, 'gate');
@@ -148,7 +151,7 @@ mgu.run({
         }).catch((error) => log.warn('Tetris controller: ' + error.message));
 
         if (ui.onVisible) ui.onVisible((name) => {
-            if (name === 'GAME') sync();
+            sync();
             if (name === 'MAIN') menu();
         });
         if (ui.onFocus) ui.onFocus((name) => { if (name === 'GAME') sync(); });
@@ -174,6 +177,7 @@ mgu.run({
         const menuTimer = setInterval(() => { if (ui.isVisible('MAIN')) menu(); }, 2000);
         loop = ctx.loop('GAME', 12, () => {
             sync();
+            if (!shown()) return;
             const frame = View.draw(ctx.canvas(View.W, View.H), game,
                 { going, best, ghost: settings.get('ghost') !== false, driving: driving(), saveError }, action);
             return ui.image('GAME_GFX', frame);
@@ -186,6 +190,7 @@ mgu.run({
             if (ctx.controller) ctx.controller.grab(false);
             clearInterval(timer); clearInterval(menuTimer);
             if (loop) loop.stop();
+            launcher.stop();
             if (game) storage.save(game, Math.max(best, game.score));
         }
         process.on('exit', shutdown);

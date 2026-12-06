@@ -2,12 +2,13 @@
 
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
 const mgu = require('./kit/mgu');
 const Parked = require('./kit/parked');
+const { createMenu } = require('./kit/game_menu');
 const { setImage } = require('./kit/record');
 const { Controls } = require('./controls');
-const { Bridge, python } = require('./bridge');
+const { Bridge } = require('./bridge');
+const { downloadDemo } = require('./download');
 
 const IMAGE = 1;
 const INSTRUCTIONS = 'Tilt to point, press to click. Turn left to walk with tilt and confirm with press. Turn right for the pointer. Long press opens the game menu. BACK suspends.';
@@ -17,34 +18,26 @@ mgu.run({
         const { ui, log } = ctx;
         const parked = Parked.watch(ctx, log);
         const executable = path.join(ctx.dataDir, 'factorio-demo-1.1.110', 'bin', 'x64', 'factorio');
-        let game = null, importing = null, controls = null;
+        let game = null, download = null, controls = null, attempted = false;
         let active = false, requested = false, closing = false, stopped = false;
         let notice = '', openingAt = 0, lastPull = 0, lastMenu = 0;
         let frame = false, needsMenu = false, loop;
         let revision = 0, lastPaint = 0, painted = '';
-        const labels = {}, enabled = {};
-        const shown = () => ui.isVisible('GAME') && ui.hasFocus('GAME');
+        const launcher = createMenu(ctx, { BTN_PLAY: play, BTN_QUIT: quit });
+        const shown = () => ctx.display.screen.name === 'GAME' && ui.isVisible('GAME') && ui.hasFocus('GAME');
         const drawable = () => shown() && ctx.display.active('GAME');
         const hasGame = () => {
             try { fs.accessSync(executable, fs.constants.X_OK); return true; } catch (e) { return false; }
         };
         function menu() {
             const ready = hasGame(), moving = parked.moving(), ending = game && game.stopping;
-            const text = {
-                BTN_PLAY: game && !ending ? 'Resume Factorio' : 'Play Factorio',
-                MENU_INFO: moving ? 'Factorio is available while parked.' : notice ||
-                    (ready ? INSTRUCTIONS : 'Connect a USB stick containing factorio_demo_x64_1.1.110.tar.xz and choose Import demo from USB.'),
-            };
-            const buttons = {
-                BTN_PLAY: !!(ready && !active && !moving && !importing && !ending),
-                BTN_QUIT: !!(game && !ending),
-                BTN_IMPORT: !moving && !importing && !game,
-            };
-            Object.keys(text).forEach((k) => {
-                if (labels[k] !== text[k]) { labels[k] = text[k]; ui.text(k, text[k]); }
-            });
-            Object.keys(buttons).forEach((k) => {
-                if (enabled[k] !== buttons[k]) { enabled[k] = buttons[k]; ui.enabled(k, buttons[k]); }
+            const status = moving ? 'Factorio is available while parked.' : notice ||
+                (ready ? INSTRUCTIONS : 'First launch downloads the 1.41 GB demo from Wube.');
+            const playLabel = ready ? (game && !ending ? 'Resume Factorio' : 'Play Factorio') :
+                (download ? 'Downloading…' : attempted ? 'Retry download' : 'Download demo');
+            launcher.update(status, { BTN_PLAY: playLabel, BTN_QUIT: download ? 'Cancel download' : 'End game' }, {
+                BTN_PLAY: !active && !moving && !download && !ending,
+                BTN_QUIT: !!(download || (game && !ending)),
             });
         }
 
@@ -87,15 +80,16 @@ mgu.run({
             returnToMenu();
         }
         function play() {
-            if (stopped || importing || parked.moving() || (game && game.stopping) || !hasGame()) {
+            if (stopped || download || parked.moving() || (game && game.stopping)) {
                 menu();
                 return;
             }
+            if (!hasGame()) return installDemo();
             requested = true;
             openingAt = Date.now();
             notice = '';
             needsMenu = false;
-            if (!ui.isVisible('GAME')) ui.open('GAME').then(sync);
+            if (!shown()) ui.open('GAME').then(sync);
             sync();
         }
         function sync() {
@@ -139,38 +133,29 @@ mgu.run({
             }
         }
         function quit() {
+            if (download) return download.cancel();
             if (!game || game.stopping) return;
             pause('Ending Factorio...');
             game.stop();
             menu();
         }
-        function importUsb() {
-            if (stopped || game || importing || parked.moving()) return;
-            notice = 'Checking the USB demo and verifying its checksum...';
-            const p = importing = spawn(python, [path.join(__dirname, 'import_game.py'), '--usb', ctx.dataDir], {
-                cwd: ctx.dataDir, stdio: ['ignore', 'pipe', 'pipe'],
+        function installDemo() {
+            if (stopped || game || download || parked.moving() || hasGame()) return;
+            attempted = true;
+            notice = 'Connecting to Wube for the 1.41 GB demo…';
+            download = downloadDemo(ctx.dataDir, (message) => {
+                if (!stopped) { notice = message; menu(); }
+            }, (error) => {
+                download = null;
+                if (stopped) return;
+                notice = error || 'Download verified. Choose Play Factorio. The first launch prepares the graphics cache.';
+                log.info(notice);
+                menu();
             });
             menu();
-            let detail = '';
-            p.stdout.setEncoding('utf8');
-            p.stderr.setEncoding('utf8');
-            p.stdout.on('data', (s) => { notice = s.trim().slice(-400); menu(); });
-            p.stderr.on('data', (s) => { detail = (detail + s).slice(-600); });
-            const done = (message) => {
-                if (p !== importing) return;
-                importing = null;
-                notice = message;
-                if (!stopped) { log.info(notice); menu(); }
-            };
-            p.on('error', (e) => done('Cannot start the demo importer: ' + e.message));
-            p.on('close', (code) => done(code === 0 ? 'Import complete. Choose Play Factorio.' :
-                detail.trim() || 'Demo import exited (' + code + ').'));
         }
 
-        ui.onClick('BTN_PLAY', play);
         ui.onClick('BTN_BACK', () => pause('Game suspended. Choose Resume Factorio to continue.'));
-        ui.onClick('BTN_QUIT', quit);
-        ui.onClick('BTN_IMPORT', importUsb);
         ui.onVisible((name, on) => {
             if (name === 'GAME' && !on) {
                 needsMenu = false;
@@ -191,7 +176,11 @@ mgu.run({
             sync();
             const now = Date.now();
             if (active) controls.tick(now);
-            if (ui.isVisible('MAIN') && now - lastMenu >= 1000) { lastMenu = now; menu(); }
+            if (ui.isVisible('MAIN') && now - lastMenu >= 1000) {
+                lastMenu = now;
+                if (!attempted && ui.hasFocus('MAIN') && ctx.display.screen.name === 'MAIN') installDemo();
+                menu();
+            }
         }, 50);
         loop = ctx.loop('GAME', 15, () => {
             sync();
@@ -225,7 +214,7 @@ mgu.run({
             } else {
                 const status = active ? 'Loading Factorio...' : requested ? 'Waiting for the Store renderer...' : 'Game suspended';
                 cv.text(status, w / 2, h / 2, 30, '#ffffff', { align: 'center' });
-                if (active) cv.text('Tilt to point and press to click. Turn left to walk.', w / 2, h / 2 + 45, 22, '#ffffff', { align: 'center' });
+                if (active) cv.text('The first launch prepares graphics and can take several minutes.', w / 2, h / 2 + 45, 22, '#ffffff', { align: 'center' });
             }
             if (full) cv.xf();
             return ui.image('GAME_GFX', cv);
@@ -237,9 +226,9 @@ mgu.run({
             if (controls) controls.enable(false);
             ctx.controller.grab(false);
             if (game) game.stop();
-            if (importing) importing.kill();
+            if (download) download.cancel();
             clearInterval(timer);
-            loop.stop();
+            loop.stop(); launcher.stop();
         }
         ctx.app.on('shutdown', shutdown);
         process.once('exit', shutdown);

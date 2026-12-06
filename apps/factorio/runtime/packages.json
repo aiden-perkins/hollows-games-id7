@@ -409,6 +409,19 @@
       "notice": "licenses/libgpg-error0/copyright"
     },
     {
+      "package": "libjemalloc1",
+      "origin": "ubuntu",
+      "archive": "pool/universe/j/jemalloc/libjemalloc1_3.6.0-11_amd64.deb",
+      "sha256": "5942f344fa2a604de786a0282ae2171214e3c0ea4778e8e8c9cea1d48d751ba3",
+      "source": "pool/universe/j/jemalloc/jemalloc_3.6.0-11.dsc",
+      "files": {
+        "lib/libjemalloc.so.1": "usr/lib/x86_64-linux-gnu/libjemalloc.so.1",
+        "licenses/libjemalloc1/copyright": "usr/share/doc/libjemalloc1/copyright"
+      },
+      "size": 82384,
+      "notice": "licenses/libjemalloc1/copyright"
+    },
+    {
       "package": "libllvm15",
       "origin": "kisak",
       "archive": "pool/main/l/llvm-toolchain-15/libllvm15_15.0.7-1~kisak1~b_amd64.deb",

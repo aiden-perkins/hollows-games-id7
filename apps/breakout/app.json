@@ -2,7 +2,7 @@
   "id": "breakout",
   "title": "Breakout",
   "description": "Breakout with six brick layouts, lives, knob and touch controls, difficulty settings, and saved progress",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "vendor": "custom",
   "loggingId": "OA9F",
   "signals": {
@@ -16,14 +16,14 @@
   "screens": [
     {
       "name": "MAIN",
-      "kind": "menu",
+      "kind": "canvas",
       "title": "Breakout",
-      "settings": true,
-      "items": [
-        ["button", "BTN_PLAY", "Play"],
-        ["button", "BTN_NEW", "New game"],
-        ["button", "BTN_HELP", "Controls"],
-        ["text3", "MENU_INFO", ""]
+      "graphic": "MAIN_GFX",
+      "buttons": [
+        ["BTN_PLAY", "Play"],
+        ["BTN_NEW", "New game"],
+        ["BTN_HELP", "Controls"],
+        ["BTN_SETTINGS", "Settings"]
       ]
     },
     {
@@ -42,32 +42,54 @@
     },
     {
       "name": "HELP",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Breakout controls",
       "parent": "MAIN",
-      "items": [
-        ["text3", "HELP_MOVE", "Turn the knob clockwise to move right and counterclockwise to move left. Hold the controller tilted left or right for continuous movement."],
-        ["text3", "HELP_TOUCH", "Tap the court where you want your paddle horizontally. The arrow buttons also move it. The paddle stays inside the court."],
-        ["text3", "HELP_LAUNCH", "Press the controller or tap Launch to release the ball. After clearing a level, Next level loads the next layout and launches when you are ready."],
-        ["text3", "HELP_BRICKS", "Clear all bricks to advance. Marks on a brick show its remaining hits when more than one is needed. Paddle edges produce steeper returns, and the ball speeds up as you play."],
-        ["text3", "HELP_SCORE", "A hit earns 10 points times the level; breaking a brick adds another 20 times the level. Clearing a level earns 250 times the level and an extra life, up to five."],
-        ["text3", "HELP_LIVES", "Missing the ball costs one life. Zero lives ends the game. Clear all six levels to win. Difficulty changes paddle width, ball speed and starting lives for a new game."],
-        ["text3", "HELP_PAUSE", "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; a saved ball has a short ready pause."],
-        ["button", "BTN_HELP_BACK", "Back"]
+      "graphic": "HELP_GFX",
+      "buttons": [
+        ["BTN_HELP_PREV", "Previous"],
+        ["BTN_HELP_NEXT", "Next"],
+        ["BTN_HELP_BACK", "Back"]
       ]
     },
     {
       "name": "NEW_GAME",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Start a new game?",
       "parent": "MAIN",
-      "items": [
-        ["text", "NEW_INFO", "Your current saved game will be replaced. Your best score is kept."],
-        ["button", "BTN_NEW_CANCEL", "Keep current game"],
-        ["button", "BTN_NEW_CONFIRM", "Start new game"]
+      "graphic": "NEW_GAME_GFX",
+      "buttons": [
+        ["BTN_NEW_CANCEL", "Keep current game"],
+        ["BTN_NEW_CONFIRM", "Start new game"]
       ]
+    },
+    {
+      "name": "PREFERENCES",
+      "kind": "canvas",
+      "title": "Breakout settings",
+      "parent": "MAIN",
+      "graphic": "PREFERENCES_GFX",
+      "buttons": [
+        ["PREF_PREV", "Previous"],
+        ["PREF_NEXT", "Next"],
+        ["PREF_SELECT", "Select"],
+        ["PREF_BACK", "Back"]
+      ],
+      "settings": true
     }
   ],
+  "config": {
+    "controls": [
+      "Turn the knob clockwise to move right and counterclockwise to move left. Hold the controller tilted left or right for continuous movement.",
+      "Tap the court where you want your paddle horizontally. The arrow buttons also move it. The paddle stays inside the court.",
+      "Press the controller or tap Launch to release the ball. After clearing a level, Next level loads the next layout and launches when you are ready.",
+      "Clear all bricks to advance. Marks on a brick show its remaining hits when more than one is needed. Paddle edges produce steeper returns, and the ball speeds up as you play.",
+      "A hit earns 10 points times the level; breaking a brick adds another 20 times the level. Clearing a level earns 250 times the level and an extra life, up to five.",
+      "Missing the ball costs one life. Zero lives ends the game. Clear all six levels to win. Difficulty changes paddle width, ball speed and starting lives for a new game.",
+      "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; a saved ball has a short ready pause."
+    ],
+    "newGameNotice": "Your current saved game will be replaced. Your best score is kept."
+  },
   "settings": [
     {"key": "parkedOnly", "label": "Parked only (pauses while driving)", "type": "bool", "default": true},
     {"key": "difficulty", "label": "Difficulty (new game)", "type": "choice", "default": "normal", "options": [["easy", "Easy: wide paddle, 5 lives"], ["normal", "Normal: 3 lives"], ["hard", "Hard: narrow paddle, 3 lives"]]},

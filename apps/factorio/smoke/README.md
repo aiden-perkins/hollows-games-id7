@@ -1,11 +1,12 @@
 # Off-car controller session
 
-Run these commands from the games repository after building the Store package and importing the demo. Set `FACTORIO_DATA` to that import's writable app directory.
+Run these commands from the games repository after building the Store package. An empty writable data directory exercises the automatic download from Wube. Using a previously verified installation exercises offline startup.
 
 ```sh
-mkdir -p out/factorio-smoke/unpacked
-tar -xzf dist/factorio@0.1.0.tgz -C out/factorio-smoke/unpacked
-FACTORIO_TRACE_INPUT=1 node apps/factorio/smoke/session.js \
+FACTORIO_DATA="$PWD/.factorio-work/app-data"
+mkdir -p out/factorio-smoke/unpacked "$FACTORIO_DATA"
+tar -xzf dist/factorio@0.3.0.tgz -C out/factorio-smoke/unpacked
+FACTORIO_TRACE_INPUT=1 FACTORIO_PYTHON="$(command -v python3)" node apps/factorio/smoke/session.js \
     out/factorio-smoke/unpacked/package "$FACTORIO_DATA" ../idrive7-apps
 ```
 
@@ -13,7 +14,7 @@ The fixture reads the PC head-unit stub from the same App Kit git revision as th
 
 The packaged launcher, renderer client, controller mapping, display helper and Wube client run together. The stub supplies RHMI visibility, focus and vehicle speed. A local Unix socket accepts the renderer messages, acknowledges frames and injects the controller events that inputgate would forward. `snap` saves the game's RGBA image from an IMAGE and FRAME pair as a PNG. The BMW compositor, physical controller and vehicle signals require a car.
 
-Enter `play` and wait for the main menu. `snap out/factorio-smoke/menu.png` captures the current game image. On a fresh 1280 × 720 English demo, the following controller actions select **Single player → New game → Tutorial → Play**. Each `point` uses small tilt and neutral events.
+On a first run, wait for “Download verified”. During transfer, `end` cancels and `play` retries. With the demo installed, enter `play` and wait for the main menu. `snap out/factorio-smoke/menu.png` captures the current game image. On a fresh 1280 × 720 English demo, the following controller actions select **Single player → New game → Tutorial → Play**. Each `point` uses small tilt and neutral events.
 
 ```text
 point 640 252

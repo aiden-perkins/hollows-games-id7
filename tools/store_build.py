@@ -75,6 +75,12 @@ def stage_app(source, destination):
 
 
 def package_factorio(app, stage, output):
+    # Source-build network access ends at installation. OAP also needs the
+    # runtime permission so the deploy tool enrolls this app in mgu-uplink.
+    manifest = stage / 'package.json'
+    meta = json.loads(manifest.read_text(encoding='utf-8'))
+    meta['mguInternet'] = json.loads((app / 'app.json').read_text(encoding='utf-8'))['mguInternet']
+    manifest.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     js = stage / 'javascript'
     native = js / 'native'
     native.mkdir()

@@ -58,5 +58,55 @@
         "new": "        if (!this.canSheet()) return false;\n        cancelSwipe(this);",
         "old": "        if (!this.canSheet()) return false;",
         "file": "display.js"
+    },
+    {
+        "file": "display.js",
+        "old": "this.screen = canvasScreens[0] || null;",
+        "new": "this.screen = canvasScreens[0] || null;\n        require('./canvas_screens').track(this, canvasScreens);"
+    },
+    {
+        "file": "display.js",
+        "old": "(this.screen.buttons || []).forEach((b) => {\n            const c = ui.rhmi",
+        "new": "canvasScreens.forEach((screen) => (screen.buttons || []).forEach((b) => {\n            const c = ui.rhmi"
+    },
+    {
+        "file": "display.js",
+        "old": "c.on('action', () => {\n                inFront();",
+        "new": "c.on('action', () => {\n                if (screen !== this.screen) return;\n                inFront();"
+    },
+    {
+        "file": "display.js",
+        "old": "if (!ev || typeof ev.value !== 'boolean') return;",
+        "new": "if (screen !== this.screen || !ev || typeof ev.value !== 'boolean') return;"
+    },
+    {
+        "file": "display.js",
+        "old": "        });\n    }\n\n    /** Start / stop the GPU path",
+        "new": "        }));\n    }\n\n    /** Start / stop the GPU path"
+    },
+    {
+        "file": "display.js",
+        "old": "        if (!(r instanceof Recorder)) return softImage(name, r);",
+        "new": "        if (this.screen && name !== this.screen.graphic) return Promise.resolve();\n        if (!(r instanceof Recorder)) return softImage(name, r);"
+    },
+    {
+        "file": "mgu.js",
+        "old": "    const schema = settings.schema;",
+        "new": "    if ((SPEC.screens || []).some((s) => s.kind === 'canvas' && s.settings)) return;\n    const schema = settings.schema;"
+    },
+    {
+        "file": "mgu.js",
+        "old": "    const tracked = (SPEC.screens || []).concat(SPEC.settings && SPEC.settings.length ? [{ name: 'SETTINGS' }] : []);",
+        "new": "    const nativeSettings = SPEC.settings && SPEC.settings.length && !SPEC.screens.some((s) => s.settings);\n    const tracked = (SPEC.screens || []).concat(nativeSettings ? [{ name: 'SETTINGS' }] : []);"
+    },
+    {
+        "file": "mgu.js",
+        "old": "        .concat(SPEC.settings && SPEC.settings.length ? [{ name: 'SETTINGS' }] : [])",
+        "new": "        .concat(nativeSettings ? [{ name: 'SETTINGS' }] : [])"
+    },
+    {
+        "file": "display.js",
+        "old": "        if (!(this.screen && (this.screen.buttons || []).some((b) => b[0] === id))) return;",
+        "new": "        if (!(this.screen && (this.screen.buttons || []).some((b) => b[0] === id))) {\n            this.labels[id] = String(text);   // a covered canvas will need its latest bar labels on return\n            return;\n        }"
     }
 ]

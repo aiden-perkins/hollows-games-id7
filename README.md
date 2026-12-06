@@ -1,6 +1,6 @@
 # Hollows Games for iDrive 7
 
-The MGU Store lists 2048, Breakout, Factorio, Minesweeper, Pac-Man, Pong, Snake, and Tetris as individually installable games. Factorio uses a separate import of Wube’s Linux demo. [Factorio setup](apps/factorio/README.md)
+The MGU Store lists 2048, Breakout, Factorio, Minesweeper, Pac-Man, Pong, Snake, and Tetris as individually installable games. The Factorio launcher downloads Wube’s Linux demo on first opening and supports offline play after installation. [Factorio setup](apps/factorio/README.md)
 
 ## Add the games to the MGU Store
 

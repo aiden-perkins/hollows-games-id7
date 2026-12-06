@@ -2,7 +2,7 @@
   "id": "snake",
   "title": "Snake",
   "description": "Classic Snake with controller and touch steering, increasing speed, wall-wrap mode, and saved progress",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "vendor": "custom",
   "loggingId": "OA9F",
   "signals": {
@@ -16,14 +16,14 @@
   "screens": [
     {
       "name": "MAIN",
-      "kind": "menu",
+      "kind": "canvas",
       "title": "Snake",
-      "settings": true,
-      "items": [
-        ["button", "BTN_PLAY", "Play"],
-        ["button", "BTN_NEW", "New game"],
-        ["button", "BTN_HELP", "Controls"],
-        ["text3", "MENU_INFO", ""]
+      "graphic": "MAIN_GFX",
+      "buttons": [
+        ["BTN_PLAY", "Play"],
+        ["BTN_NEW", "New game"],
+        ["BTN_HELP", "Controls"],
+        ["BTN_SETTINGS", "Settings"]
       ]
     },
     {
@@ -42,31 +42,53 @@
     },
     {
       "name": "HELP",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Snake controls",
       "parent": "MAIN",
-      "items": [
-        ["text3", "HELP_STEER", "Tilt the controller up, right, down or left to steer. Touch the direction buttons for the same controls."],
-        ["text3", "HELP_KNOB", "Turn the knob one click to turn left or right relative to your direction of travel. Press the controller to pause and return to the menu."],
-        ["text3", "HELP_TURNS", "Two turns can be queued for quick corners. Only one turn is used per movement step. Direct reversal is ignored; holding a direction does not repeat it."],
-        ["text3", "HELP_RULES", "Eat food to grow and score 10 points. Speed increases every five foods, up to its limit. Avoid your body and solid walls. Fill the entire board to win."],
-        ["text3", "HELP_OPTIONS", "Difficulty and solid or wrap-around edges apply to new games. In wrap mode, leaving one edge brings you back at the opposite edge."],
-        ["text3", "HELP_PAUSE", "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; there is a short ready period before movement."],
-        ["button", "BTN_HELP_BACK", "Back"]
+      "graphic": "HELP_GFX",
+      "buttons": [
+        ["BTN_HELP_PREV", "Previous"],
+        ["BTN_HELP_NEXT", "Next"],
+        ["BTN_HELP_BACK", "Back"]
       ]
     },
     {
       "name": "NEW_GAME",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Start a new game?",
       "parent": "MAIN",
-      "items": [
-        ["text", "NEW_INFO", "Your current saved game will be replaced. Your best score is kept."],
-        ["button", "BTN_NEW_CANCEL", "Keep current game"],
-        ["button", "BTN_NEW_CONFIRM", "Start new game"]
+      "graphic": "NEW_GAME_GFX",
+      "buttons": [
+        ["BTN_NEW_CANCEL", "Keep current game"],
+        ["BTN_NEW_CONFIRM", "Start new game"]
       ]
+    },
+    {
+      "name": "PREFERENCES",
+      "kind": "canvas",
+      "title": "Snake settings",
+      "parent": "MAIN",
+      "graphic": "PREFERENCES_GFX",
+      "buttons": [
+        ["PREF_PREV", "Previous"],
+        ["PREF_NEXT", "Next"],
+        ["PREF_SELECT", "Select"],
+        ["PREF_BACK", "Back"]
+      ],
+      "settings": true
     }
   ],
+  "config": {
+    "controls": [
+      "Tilt the controller up, right, down or left to steer. Touch the direction buttons for the same controls.",
+      "Turn the knob one click to turn left or right relative to your direction of travel. Press the controller to pause and return to the menu.",
+      "Two turns can be queued for quick corners. Only one turn is used per movement step. Direct reversal is ignored; holding a direction does not repeat it.",
+      "Eat food to grow and score 10 points. Speed increases every five foods, up to its limit. Avoid your body and solid walls. Fill the entire board to win.",
+      "Difficulty and solid or wrap-around edges apply to new games. In wrap mode, leaving one edge brings you back at the opposite edge.",
+      "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; there is a short ready period before movement."
+    ],
+    "newGameNotice": "Your current saved game will be replaced. Your best score is kept."
+  },
   "settings": [
     {"key": "parkedOnly", "label": "Parked only (pauses while driving)", "type": "bool", "default": true},
     {"key": "difficulty", "label": "Difficulty (new game)", "type": "choice", "default": "normal", "options": [["relaxed", "Relaxed"], ["normal", "Normal"], ["fast", "Fast"]]},

@@ -1,8 +1,9 @@
 {
   "id": "factorio",
   "title": "Factorio",
-  "description": "Launch Wube’s Factorio 1.1.110 Linux demo from a local USB import and play the tutorial with the iDrive controller while parked.",
-  "version": "0.1.0",
+  "description": "Download Wube’s Factorio 1.1.110 Linux demo on first launch and play offline with the iDrive controller while parked.",
+  "version": "0.3.0",
+  "mguInternet": true,
   "vendor": "custom",
   "loggingId": "OA9F",
   "maxDiskUsage": 1975000000,
@@ -12,17 +13,25 @@
   },
   "screens": [
     {
-      "name": "MAIN", "kind": "menu", "title": "Factorio",
-      "items": [
-        ["button", "BTN_PLAY", "Play Factorio"],
-        ["button", "BTN_QUIT", "End game"],
-        ["button", "BTN_IMPORT", "Import demo from USB"],
-        ["text3", "MENU_INFO", ""]
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Factorio",
+      "graphic": "MAIN_GFX",
+      "buttons": [
+        ["BTN_PLAY", "Play Factorio"],
+        ["BTN_QUIT", "End game"]
       ]
     },
     {
-      "name": "GAME", "kind": "canvas", "title": "Factorio", "parent": "MAIN", "chrome": false,
-      "graphic": "GAME_GFX", "buttons": [["BTN_BACK", "Return to iDrive"]]
+      "name": "GAME",
+      "kind": "canvas",
+      "title": "Factorio",
+      "parent": "MAIN",
+      "chrome": false,
+      "graphic": "GAME_GFX",
+      "buttons": [
+        ["BTN_BACK", "Return to iDrive"]
+      ]
     }
   ]
 }

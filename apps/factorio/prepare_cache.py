@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the packaged Factorio bridge on Linux to prepare a private USB sprite-cache sidecar."""
+"""Prepare an optional offline graphics cache using the packaged Factorio client bridge."""
 import argparse
 import io
 import os

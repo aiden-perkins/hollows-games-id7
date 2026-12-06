@@ -19,6 +19,7 @@ WIDTH, HEIGHT = 1280, 720
 NATIVE = Path(__file__).resolve().parent
 sys.path.insert(0, str(NATIVE.parent))
 from cache_seed import ready as seed_ready
+
 GAME = 'factorio-demo-1.1.110'
 KEYS = {'w', 'a', 's', 'd', 'Return', 'e', 'Escape', 'Tab', 'space'}
 FRAME_HEADER = struct.pack('<4sII', b'FRG1', WIDTH, HEIGHT)
@@ -138,7 +139,7 @@ def write_cookie(path):
     path.chmod(0o600)
 
 
-def game_config(state, game, seeded):
+def game_config(state, game, prepared_cache):
     path = state / 'config.ini'
     original = path.read_text(encoding='utf-8') if path.exists() else None
     content = original
@@ -146,17 +147,27 @@ def game_config(state, game, seeded):
         content = (f'; version=10\n[path]\nread-data={game / "data"}\nwrite-data={state}\n'
                    '[general]\nlocale=en\n[graphics]\nfull-screen=false\n'
                    'max-threads=2\nmax-sprite-loading-threads=1\n'
-                   'show-game-simulations-in-background=false\ncache-sprite-atlas=false\n')
-    if seeded:
-        # Enable Wube's verified seed on an existing install, preserving its controls and settings.
-        graphics = re.search(r'(?ms)^\[graphics\][ \t]*\n(.*?)(?=^\[|\Z)', content)
-        options = 'cache-sprite-atlas=true\ncompress-sprite-atlas-cache=true\n'
-        if graphics:
-            rest = re.sub(r'(?m)^[ \t]*(?:cache-sprite-atlas|compress-sprite-atlas-cache)[ \t]*=.*\n?',
-                          '', graphics[1])
-            content = content[:graphics.start(1)] + options + rest + content[graphics.end(1):]
-        else:
-            content += '\n[graphics]\n' + options
+                   'show-game-simulations-in-background=false\n')
+    # Wube builds its own cache on a fresh download and reuses earlier imported caches.
+    graphics = re.search(r'(?ms)^\[graphics\][ \t]*\n(.*?)(?=^\[|\Z)', content)
+    options = 'cache-sprite-atlas=true\ncompress-sprite-atlas-cache=true\n'
+    if not prepared_cache:
+        # A low-memory atlas is about 48 MB. Keep existing user-selected settings.
+        defaults = {'graphics-quality': 'normal', 'texture-streaming': 'true',
+                    'video-memory-usage': 'low', 'texture-compression-level': 'low-quality',
+                    'full-color-depth': 'false', 'streamed-atlas-physical-vram-size': '32',
+                    'high-quality-animations': 'false', 'high-quality-shadows': 'false',
+                    'high-quality-terrain': 'false', 'gpu-accelerated-compression': 'false',
+                    'gpu-accelerated-mipmap-compression': 'false'}
+        for key, value in defaults.items():
+            if not graphics or not re.search(r'(?m)^[ \t]*' + key + r'[ \t]*=', graphics[1]):
+                options += f'{key}={value}\n'
+    if graphics:
+        rest = re.sub(r'(?m)^[ \t]*(?:cache-sprite-atlas|compress-sprite-atlas-cache)[ \t]*=.*\n?',
+                      '', graphics[1])
+        content = content[:graphics.start(1)] + options + rest + content[graphics.end(1):]
+    else:
+        content += '\n[graphics]\n' + options
     if content != original:
         temporary = path.with_suffix('.new')
         temporary.write_text(content, encoding='utf-8')
@@ -176,10 +187,21 @@ def end_process(process, timeout):
         process.wait()
 
 
-def dispatch(display, game):
+def dispatch(display, game, startup_log):
     incoming = bytearray()
-    paused = False
+    paused = ready = pending_frame = False
+    marker = b'Factorio initialised'
+    tail = b''
     while game.poll() is None:
+        # Building the atlas needs the memory otherwise occupied by X readback,
+        # RGBA buffers and renderer uploads. Keep handling BACK and teardown.
+        if not ready:
+            output = tail + startup_log.read(65536)
+            ready = marker in output
+            tail = output[-len(marker):]
+        if ready and pending_frame and not paused:
+            display.frame()
+            pending_frame = False
         if not select.select([0], [], [], 0.1)[0]:
             continue
         data = os.read(0, 4096)
@@ -202,8 +224,8 @@ def dispatch(display, game):
                 game.send_signal(signal.SIGCONT)
                 paused = False
             elif cmd == ['frame']:
-                display.frame()
-            elif not paused:
+                pending_frame = True
+            elif not paused and ready:
                 if len(cmd) == 3 and cmd[0] == 'key' and cmd[2] in ('0', '1'):
                     display.key(cmd[1], cmd[2] == '1')
                 elif cmd and cmd[0] in ('click', 'pointer'):
@@ -229,7 +251,7 @@ def serve(data):
     game = data / GAME
     binary = game / 'bin/x64/factorio'
     if not binary.is_file():
-        raise RuntimeError('Import the Factorio 1.1.110 Linux demo from USB first.')
+        raise RuntimeError('Download the Factorio 1.1.110 demo from the launcher first.')
     loader = next((path for path in ('/lib/ld-linux-x86-64.so.2', '/lib64/ld-linux-x86-64.so.2')
                    if Path(path).is_file()), None)
     if not loader:
@@ -239,6 +261,7 @@ def serve(data):
     xkb = NATIVE / 'share/X11/xkb'
     env = dict(os.environ, LD_LIBRARY_PATH=str(NATIVE / 'lib'), LIBGL_DRIVERS_PATH=str(NATIVE / 'lib/dri'),
                LIBGL_ALWAYS_SOFTWARE='1', LP_NUM_THREADS='2', GALLIUM_DRIVER='llvmpipe',
+               MALLOC_ARENA_MAX='1', MALLOC_TRIM_THRESHOLD_='65536',
                SDL_VIDEODRIVER='x11', HOME=str(state), XDG_CACHE_HOME=str(state / 'cache'),
                MESA_SHADER_CACHE_DISABLE='true', MESA_GLSL_CACHE_DISABLE='true')
     env.pop('WAYLAND_DISPLAY', None)
@@ -253,8 +276,11 @@ def serve(data):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError('A Factorio session is already open.') from None
-        seeded = os.environ.get('FACTORIO_PREWARM') == '1' or seed_ready(state)
-        config = game_config(state, game, seeded)
+        # Older installations can reuse an already verified cache for Wube's original preset.
+        prepared_cache = os.environ.get('FACTORIO_PREWARM') == '1' or seed_ready(state)
+        config = game_config(state, game, prepared_cache)
+        if not prepared_cache:
+            env['LP_NUM_THREADS'] = '1'
         tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='display-', dir=state)))
         auth = tmp / 'auth'
         write_cookie(auth)
@@ -266,7 +292,7 @@ def serve(data):
                                 env=dict(env, FX_LD=loader, FX_KB=str(NATIVE / 'bin/xkbcomp')),
                                 cwd=xkb, stdout=subprocess.PIPE, stderr=xvfb_log, **child_opts)
         stack.callback(end_process, xvfb, 1)
-        if not select.select([xvfb.stdout], [], [], 12)[0]:
+        if not select.select([xvfb.stdout], [], [], 60)[0]:
             raise RuntimeError('Timed out starting private Xvfb. See game/xvfb.log.')
         number = xvfb.stdout.readline(16).strip()
         xvfb.stdout.close()
@@ -276,16 +302,21 @@ def serve(data):
         os.environ['XAUTHORITY'] = str(auth)
         display = Display(name)
         stack.callback(display.close)
+        texture_args = ['--force-graphics-preset', 'very-low'] if prepared_cache else ['--max-texture-size', '2048']
         args = [loader, str(binary), '--executable-path', str(binary), '--config', str(config),
-                '--window-size', f'{WIDTH}x{HEIGHT}', '--force-graphics-preset', 'very-low',
+                '--window-size', f'{WIDTH}x{HEIGHT}', *texture_args,
                 '--low-vram', '--single-thread-loading', '--disable-audio', '--nogamepad']
         game_log = stack.enter_context((state / 'client-console.log').open('wb'))
-        client = subprocess.Popen(args, env=dict(env, DISPLAY=name), cwd=state,
+        # Return unused sprite-loading allocations promptly on the shared OAP memory budget.
+        client_env = dict(env, DISPLAY=name, LD_PRELOAD=str(NATIVE / 'lib/libjemalloc.so.1'),
+                          MALLOC_CONF='narenas:1,lg_dirty_mult:8,tcache:false')
+        client = subprocess.Popen(args, env=client_env, cwd=state,
                                   stdout=game_log, stderr=subprocess.STDOUT, **child_opts)
         stack.callback(end_process, client, 2)
         report(f'Private Xvfb {name} / GLX llvmpipe / XTEST; Factorio PID {client.pid}')
         try:
-            dispatch(display, client)
+            with (state / 'client-console.log').open('rb') as startup_log:
+                dispatch(display, client, startup_log)
         finally:
             display.release()
 

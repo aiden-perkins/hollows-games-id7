@@ -2,7 +2,7 @@
   "id": "pong",
   "title": "Pong",
   "description": "Pong against a computer opponent, with knob and touch controls, difficulty settings, and saved matches",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "vendor": "custom",
   "loggingId": "OA9F",
   "signals": {
@@ -16,14 +16,14 @@
   "screens": [
     {
       "name": "MAIN",
-      "kind": "menu",
+      "kind": "canvas",
       "title": "Pong",
-      "settings": true,
-      "items": [
-        ["button", "BTN_PLAY", "Play"],
-        ["button", "BTN_NEW", "New match"],
-        ["button", "BTN_HELP", "Controls"],
-        ["text3", "MENU_INFO", ""]
+      "graphic": "MAIN_GFX",
+      "buttons": [
+        ["BTN_PLAY", "Play"],
+        ["BTN_NEW", "New match"],
+        ["BTN_HELP", "Controls"],
+        ["BTN_SETTINGS", "Settings"]
       ]
     },
     {
@@ -42,31 +42,53 @@
     },
     {
       "name": "HELP",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Pong controls",
       "parent": "MAIN",
-      "items": [
-        ["text3", "HELP_MOVE", "Your paddle is on the left. Turn the knob clockwise to move down and counterclockwise to move up. Hold the controller tilted up or down for continuous movement."],
-        ["text3", "HELP_TOUCH", "Tap the court at the height where you want your paddle. The arrow buttons also move it. Paddle movement is limited to the court."],
-        ["text3", "HELP_SERVE", "Press the controller or tap Serve to start a rally. Every point waits for another serve, including points scored by the computer."],
-        ["text3", "HELP_RULES", "Send the ball past the computer's paddle to score. The first side to the selected score wins. Hitting near a paddle's edge creates a steeper return; rallies get faster after each hit."],
-        ["text3", "HELP_SETTINGS", "Difficulty changes the computer's speed, reaction and accuracy, plus ball speed. Difficulty and match length apply to new matches; knob sensitivity changes immediately."],
-        ["text3", "HELP_PAUSE", "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; a saved rally has a short ready pause."],
-        ["button", "BTN_HELP_BACK", "Back"]
+      "graphic": "HELP_GFX",
+      "buttons": [
+        ["BTN_HELP_PREV", "Previous"],
+        ["BTN_HELP_NEXT", "Next"],
+        ["BTN_HELP_BACK", "Back"]
       ]
     },
     {
       "name": "NEW_GAME",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Start a new match?",
       "parent": "MAIN",
-      "items": [
-        ["text", "NEW_INFO", "Your current saved match will be replaced. Your best rally is kept."],
-        ["button", "BTN_NEW_CANCEL", "Keep current match"],
-        ["button", "BTN_NEW_CONFIRM", "Start new match"]
+      "graphic": "NEW_GAME_GFX",
+      "buttons": [
+        ["BTN_NEW_CANCEL", "Keep current match"],
+        ["BTN_NEW_CONFIRM", "Start new match"]
       ]
+    },
+    {
+      "name": "PREFERENCES",
+      "kind": "canvas",
+      "title": "Pong settings",
+      "parent": "MAIN",
+      "graphic": "PREFERENCES_GFX",
+      "buttons": [
+        ["PREF_PREV", "Previous"],
+        ["PREF_NEXT", "Next"],
+        ["PREF_SELECT", "Select"],
+        ["PREF_BACK", "Back"]
+      ],
+      "settings": true
     }
   ],
+  "config": {
+    "controls": [
+      "Your paddle is on the left. Turn the knob clockwise to move down and counterclockwise to move up. Hold the controller tilted up or down for continuous movement.",
+      "Tap the court at the height where you want your paddle. The arrow buttons also move it. Paddle movement is limited to the court.",
+      "Press the controller or tap Serve to start a rally. Every point waits for another serve, including points scored by the computer.",
+      "Send the ball past the computer's paddle to score. The first side to the selected score wins. Hitting near a paddle's edge creates a steeper return; rallies get faster after each hit.",
+      "Difficulty changes the computer's speed, reaction and accuracy, plus ball speed. Difficulty and match length apply to new matches; knob sensitivity changes immediately.",
+      "BACK or Pause returns to the menu and saves. Calls, popups, leaving the app and vehicle movement pause play. Resume explicitly when ready; a saved rally has a short ready pause."
+    ],
+    "newGameNotice": "Your current saved match will be replaced. Your best rally is kept."
+  },
   "settings": [
     {"key": "parkedOnly", "label": "Parked only (pauses while driving)", "type": "bool", "default": true},
     {"key": "difficulty", "label": "Difficulty (new match)", "type": "choice", "default": "normal", "options": [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]},

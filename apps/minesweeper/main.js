@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const mgu = require('./kit/mgu');
 const Parked = require('./kit/parked');
+const { createMenu } = require('./kit/game_menu');
 const { Game, PRESETS, DIRECTIONS, MODE_NAMES } = require('./game');
 const { Storage } = require('./storage');
 const { Controls } = require('./controls');
@@ -20,7 +21,8 @@ mgu.run({
         let dirty = false, saveError = false, recovery = storage.notice, message = '', messageUntil = 0, loop = null;
         const labels = {}, enabled = {};
         const driving = () => settings.get('parkedOnly') !== false && parked.moving();
-        const shown = () => ui.isVisible('GAME') && (!ui.hasFocus || ui.hasFocus('GAME')) && (!ctx.display || !ctx.display.blocked);
+        const shown = () => ctx.display.screen.name === 'GAME' && ui.isVisible('GAME') &&
+            (!ui.hasFocus || ui.hasFocus('GAME')) && !ctx.display.blocked;
         const changed = () => { if (loop) loop.kick(); };
         const label = (name, value) => {
             if (labels[name] !== value) { labels[name] = value; ui.text(name, value); }
@@ -49,15 +51,22 @@ mgu.run({
             return true;
         }
 
+        const launcher = createMenu(ctx, {
+            BTN_PLAY: () => game ? resume() : newGame(),
+            BTN_NEW: newRequest,
+            BTN_NEW_CONFIRM: newGame,
+        });
+
         function menu() {
-            label('BTN_PLAY', game ? game.over ? 'View board' : 'Continue' : 'Play');
+            const playLabel = game ? game.over ? 'View board' : 'Continue' : 'Play';
             const key = game ? game.difficulty : Object.prototype.hasOwnProperty.call(PRESETS, settings.get('difficulty')) ? settings.get('difficulty') : 'beginner';
             const entry = records[key];
             const progress = game ? PRESETS[key].title + ' / ' + (game.won ? 'Cleared' : game.over ? 'Mine hit' : game.started ? 'In progress' : 'Ready') +
                 ': ' + game.cleared + '/' + game.safeTotal() + ' safe cells, ' + View.duration(game.elapsedMs) + '.' : 'Reveal safe cells and flag suspected mines.';
-            label('MENU_INFO', (driving() ? 'Parked only - choose Play or Continue when parked. ' : '') + progress +
+            const info = (driving() ? 'Parked only - choose Play or Continue when parked. ' : '') + progress +
                 ' Wins: ' + entry.wins + '. Best: ' + (entry.bestMs === null ? '--' : View.duration(entry.bestMs)) + '.' +
-                (saveError ? ' Save failed; progress is still in memory.' : '') + (recovery ? ' ' + recovery : ''));
+                (saveError ? ' Save failed; progress is still in memory.' : '') + (recovery ? ' ' + recovery : '');
+            launcher.update(info, { BTN_PLAY: playLabel }, { BTN_PLAY: !driving(), BTN_NEW: !driving() });
             label('BTN_MODE', 'Mode: ' + MODE_NAMES[game ? game.mode : 'reveal']);
             label('BTN_FLAG', game && game.flagged[game.cursor] ? 'Unflag' : 'Flag');
             label('BTN_PAUSE', going ? 'Pause / menu' : game ? 'Resume' : 'Menu');
@@ -111,13 +120,13 @@ mgu.run({
             recovery = '';
             if (saveError) save();
             requested = true;
-            if (!ui.isVisible('GAME')) ui.open('GAME').then(sync);
+            if (!shown()) ui.open('GAME').then(sync);
             sync(); changed();
         }
 
         function newGame() {
             if (stopped) return;
-            if (driving()) { menu(); ui.open('MAIN'); return; }
+            if (driving()) { menu(); launcher.home(); return; }
             pause();
             game = new Game(settings.get('difficulty'), crypto.randomBytes(4).readUInt32LE(0));
             recovery = ''; dirty = true;
@@ -126,15 +135,15 @@ mgu.run({
 
         function newRequest() {
             pause();
-            if (driving()) { ui.open('MAIN'); return; }
-            if (game && !game.over) ui.open('NEW_GAME');
+            if (driving()) { launcher.home(); return; }
+            if (game && !game.over) launcher.confirmNew();
             else newGame();
         }
 
         function action(name, value) {
             sync();
             if (stopped) return;
-            if (name === 'menu') { pause(); ui.open('MAIN'); return; }
+            if (name === 'menu') { pause(); launcher.home(); return; }
             if (name === 'resume') { resume(); return; }
             if (name === 'new') { newRequest(); return; }
             if (!going || !shown() || driving() || !game || game.over) return;
@@ -169,12 +178,6 @@ mgu.run({
             changed();
         }
 
-        ui.onClick('BTN_PLAY', () => game ? resume() : newGame());
-        ui.onClick('BTN_NEW', newRequest);
-        ui.onClick('BTN_NEW_CONFIRM', newGame);
-        ui.onClick('BTN_NEW_CANCEL', () => ui.open('MAIN'));
-        ui.onClick('BTN_HELP', () => { pause(); return ui.open('HELP'); });
-        ui.onClick('BTN_HELP_BACK', () => ui.open('MAIN'));
         const buttons = {
             BTN_UP: 'up', BTN_LEFT: 'left', BTN_DOWN: 'down', BTN_RIGHT: 'right',
             BTN_REVEAL: 'reveal', BTN_FLAG: 'flag', BTN_MODE: 'mode', BTN_CHORD: 'chord', BTN_RESTART: 'new', BTN_PAUSE: 'menu',
@@ -187,7 +190,7 @@ mgu.run({
             // Native bar controls remain available without page touch routing.
             if (ctx.hideButton) ctx.hideButton(id);
         });
-        if (ctx.onTab) ctx.onTab(() => action('menu'));
+        if (ctx.onTab) ctx.onTab(() => { if (shown()) action('menu'); });
 
         if (ctx.controller && ctx.controller.onInput) ctx.controller.onInput((packet) => {
             gateAt = now(); sync(); controls.raw(packet, 'gate');
@@ -201,7 +204,7 @@ mgu.run({
         }).catch((error) => log.warn('Minesweeper controller: ' + error.message));
 
         if (ui.onVisible) ui.onVisible((name) => {
-            if (name === 'GAME') sync();
+            sync();
             if (name === 'MAIN') menu();
         });
         if (ui.onFocus) ui.onFocus((name) => { if (name === 'GAME') sync(); });
@@ -218,6 +221,7 @@ mgu.run({
         const menuTimer = setInterval(() => { if (ui.isVisible('MAIN')) menu(); }, 2000);
         loop = ctx.loop('GAME', 10, () => {
             sync();
+            if (!shown()) return;
             return ui.image('GAME_GFX', View.draw(ctx.canvas(View.W, View.H), game,
                 { going, records, driving: driving(), saveError, message }, action));
         });
@@ -230,6 +234,7 @@ mgu.run({
             if (ctx.controller) ctx.controller.grab(false);
             clearInterval(timer); clearInterval(menuTimer);
             if (loop) loop.stop();
+            launcher.stop();
             if (game) storage.save(game, records);
         }
         process.on('exit', shutdown);

@@ -2,7 +2,7 @@
   "id": "tetris",
   "title": "Tetris",
   "description": "Falling blocks with controller and touch controls, hold, ghost pieces, and saved progress",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "vendor": "custom",
   "loggingId": "OA9F",
   "signals": {
@@ -16,14 +16,14 @@
   "screens": [
     {
       "name": "MAIN",
-      "kind": "menu",
+      "kind": "canvas",
       "title": "Tetris",
-      "settings": true,
-      "items": [
-        ["button", "BTN_PLAY", "Play"],
-        ["button", "BTN_NEW", "New game"],
-        ["button", "BTN_HELP", "Controls"],
-        ["text3", "MENU_INFO", ""]
+      "graphic": "MAIN_GFX",
+      "buttons": [
+        ["BTN_PLAY", "Play"],
+        ["BTN_NEW", "New game"],
+        ["BTN_HELP", "Controls"],
+        ["BTN_SETTINGS", "Settings"]
       ]
     },
     {
@@ -45,30 +45,52 @@
     },
     {
       "name": "HELP",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Tetris controls",
       "parent": "MAIN",
-      "items": [
-        ["text3", "HELP_MOVE", "Turn the knob or tilt left/right to move. Held tilt repeats after 170 ms, every 60 ms."],
-        ["text3", "HELP_ROTATE", "Press to rotate clockwise. Tilt down for soft drop; tilt up once for hard drop."],
-        ["text3", "HELP_TOUCH", "Touch buttons also move, rotate, drop and hold. Hold is available once per piece. Rotate back turns counterclockwise."],
-        ["text3", "HELP_RULES", "Complete rows to clear them. Every 10 lines increases speed. Single / double / triple / four lines score 100 / 300 / 500 / 800 times your level. Soft drop scores 1 per cell; hard drop scores 2."],
-        ["text3", "HELP_PAUSE", "BACK or Pause returns to the menu and saves. Calls, popups and leaving the app pause play. Resume explicitly when ready. Parked only is on by default."],
-        ["button", "BTN_HELP_BACK", "Back"]
+      "graphic": "HELP_GFX",
+      "buttons": [
+        ["BTN_HELP_PREV", "Previous"],
+        ["BTN_HELP_NEXT", "Next"],
+        ["BTN_HELP_BACK", "Back"]
       ]
     },
     {
       "name": "NEW_GAME",
-      "kind": "list",
+      "kind": "canvas",
       "title": "Start a new game?",
       "parent": "MAIN",
-      "items": [
-        ["text", "NEW_INFO", "Your current saved game will be replaced. Your best score is kept."],
-        ["button", "BTN_NEW_CANCEL", "Keep current game"],
-        ["button", "BTN_NEW_CONFIRM", "Start new game"]
+      "graphic": "NEW_GAME_GFX",
+      "buttons": [
+        ["BTN_NEW_CANCEL", "Keep current game"],
+        ["BTN_NEW_CONFIRM", "Start new game"]
       ]
+    },
+    {
+      "name": "PREFERENCES",
+      "kind": "canvas",
+      "title": "Tetris settings",
+      "parent": "MAIN",
+      "graphic": "PREFERENCES_GFX",
+      "buttons": [
+        ["PREF_PREV", "Previous"],
+        ["PREF_NEXT", "Next"],
+        ["PREF_SELECT", "Select"],
+        ["PREF_BACK", "Back"]
+      ],
+      "settings": true
     }
   ],
+  "config": {
+    "controls": [
+      "Turn the knob or tilt left/right to move. Held tilt repeats after 170 ms, every 60 ms.",
+      "Press to rotate clockwise. Tilt down for soft drop; tilt up once for hard drop.",
+      "Touch buttons also move, rotate, drop and hold. Hold is available once per piece. Rotate back turns counterclockwise.",
+      "Complete rows to clear them. Every 10 lines increases speed. Single / double / triple / four lines score 100 / 300 / 500 / 800 times your level. Soft drop scores 1 per cell; hard drop scores 2.",
+      "BACK or Pause returns to the menu and saves. Calls, popups and leaving the app pause play. Resume explicitly when ready. Parked only is on by default."
+    ],
+    "newGameNotice": "Your current saved game will be replaced. Your best score is kept."
+  },
   "settings": [
     {"key": "parkedOnly", "label": "Parked only (pauses while driving)", "type": "bool", "default": true},
     {"key": "ghost", "label": "Show landing outline", "type": "bool", "default": true},
